@@ -44,6 +44,15 @@ REDIRECCIONES = {
     '/mi-cuenta/': '/', '/finalizar-compra/': '/', '/checkout/': '/', '/gallery-2/': '/',
     '/producto/reto-paleo/': '/', '/producto/reto-paleo-entrenamiento/': '/',
     '/producto/arms-abs-at-home-8-semanas-de-entrenamiento/': '/',
+    # Posts del blog viejo (WordPress y WordPress.com)
+    '/business-free-like-a-dream/': '/blog/creatina/',
+    '/talk-about-your-accomplishment/': '/blog/endulzantes-artificiales/',
+    '/what-does-it-take-to-be-successful/': '/blog/5-suplementos-que-no-sirven/',
+    '/2020/09/18/creatina-todo-lo-que-tienes-que-saber/': '/blog/creatina/',
+    '/2020/09/18/endulzantes-artificiales-maravillosos-o-mortales/': '/blog/endulzantes-artificiales/',
+    '/2021/02/07/5-suplementos-que-no-sirven-de-nada/': '/blog/5-suplementos-que-no-sirven/',
+    '/blog-fitness/': '/blog/', '/blog-2/': '/blog/', '/about/': '/sobre-mi/', '/contact/': '/',
+    '/programas-de-entrenamiento-y-nutricion/': 'https://coaching.memosilva.fit/',
 }
 MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
 
@@ -205,12 +214,12 @@ def main():
 
     # Bloques que las páginas pueden usar
     hoy = date.today()
-    recientes_blog = [p for p in lista_posts if (hoy - p['fecha']).days <= 240]
+    recientes_blog = lista_posts  # los más nuevos primero
     bloque_blog = ''
     if recientes_blog:
         bloque_blog = ('<section class="sep"><div class="wrap"><div class="cabeza"><div><span class="eyebrow">Blog</span>'
                        '<h2>Lo último <span class="degradado">del blog</span></h2></div></div><div class="posts">%s</div>'
-                       '<a class="mas-link" href="/blog/">Ver todo el blog →</a></div></section>') % ''.join(tarjeta_post(p) for p in recientes_blog[:3])
+                       '<div class="centro"><a class="mas-link" href="/blog/">Ver todo el blog</a></div></div></section>') % ''.join(tarjeta_post(p) for p in recientes_blog[:3])
     bloques = {
         'EPISODIOS_RECIENTES': '<div class="episodios tres">%s</div>' % ''.join(tarjeta_episodio(e) for e in eps[:3]),
         'EPISODIOS_DESTACADOS': '<div class="episodios">%s</div>' % ''.join(tarjeta_episodio(por_num[n]) for n in DESTACADOS if n in por_num),
