@@ -21,7 +21,7 @@ SALIDA = os.path.join(RAIZ, 'docs')
 DOMINIO = 'https://memosilva.fit'
 # False mientras memosilva.fit siga apuntando al WordPress: el sitio se revisa en memosilvafit.github.io sin que Google lo indexe.
 # Cambiar a True el día que se mueva el DNS (agrega el archivo CNAME y quita el noindex).
-EN_DOMINIO = False
+EN_DOMINIO = True
 FEED_PODCAST = 'https://anchor.fm/s/1077f7864/podcast/rss'
 SPOTIFY = 'https://open.spotify.com/show/00pWQM6EIHqTI5yVYDNjdq'
 APPLE = 'https://podcasts.apple.com/mx/podcast/m%C3%A1s-all%C3%A1-del-fitness/id1765238703'
