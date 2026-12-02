@@ -1,0 +1,63 @@
+<!--
+titulo: Más Allá del Fitness · Podcast de Memo Silva
+og_titulo: Más Allá del Fitness, el podcast de Memo Silva
+descripcion: Podcast de entrenamiento, nutrición y deporte basado en evidencia, con referentes de México y Latinoamérica. Todos los episodios.
+menu: podcast
+imagen: /assets/podcast.jpg
+prioridad: 0.8
+jsonld: podcast
+-->
+<section class="hero pagina">
+  <div class="wrap">
+    <div class="pod-cabeza">
+      <div class="portada-pod"><img src="/assets/podcast.jpg" alt="Portada del podcast Más Allá del Fitness" width="132" height="132"></div>
+      <div>
+        <span class="eyebrow">Podcast · {{TOTAL_EPISODIOS}} episodios</span>
+        <h1 style="margin-top:12px">Más Allá <span class="acento">del Fitness</span></h1>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px">{{DESCRIPCION_PODCAST}}</p>
+    <div class="plataformas">
+      <a class="btn chico" href="{{SPOTIFY}}" target="_blank" rel="noopener">Spotify</a>
+      <a class="btn chico sec" href="{{APPLE}}" target="_blank" rel="noopener">Apple Podcasts</a>
+      <a class="btn chico sec" href="{{YOUTUBE}}" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section class="sep">
+  <div class="wrap">
+    <div class="cabeza">
+      <div>
+        <span class="eyebrow">Para empezar</span>
+        <h2>Si entrenas carrera <span class="acento">y fuerza</span></h2>
+      </div>
+      <p class="lead">Los episodios que más le recomiendo a mis atletas.</p>
+    </div>
+    {{EPISODIOS_DESTACADOS}}
+  </div>
+</section>
+
+<section class="sep">
+  <div class="wrap">
+    <div class="cabeza">
+      <div>
+        <span class="eyebrow">Todos los episodios</span>
+        <h2>Del más nuevo <span class="acento">al primero</span></h2>
+      </div>
+    </div>
+    <label class="salto" for="buscar">Buscar un episodio</label>
+    <input class="buscar" id="buscar" type="search" placeholder="Busca un tema o un invitado: Hyrox, maratón, suplementos…" autocomplete="off">
+    {{EPISODIOS_TODOS}}
+    <div style="margin-top:20px"><button class="btn sec" id="ver-mas" type="button">Ver todos los episodios</button></div>
+  </div>
+</section>
+
+<section class="sep cierre">
+  <div class="wrap">
+    <span class="eyebrow">Más allá del podcast</span>
+    <h2 style="margin-top:12px">¿Quieres que <span class="acento">te entrene?</span></h2>
+    <p class="lead">Lo que explico en el podcast lo aplico cada semana con mis atletas 1-1. En el video te cuento cómo.</p>
+    <div class="botones"><a class="btn" href="{{LANDING}}">Ver el video</a></div>
+  </div>
+</section>

@@ -1,0 +1,192 @@
+/* Sitio de Memo Silva: menú, píxel, entrevistas, historias y buscador del podcast */
+(function(){
+const LANDING = 'https://coaching.memosilva.fit/';
+const MEDIOS = 'https://coaching.memosilva.fit/assets/';   // los videos y carruseles viven en la landing
+const IG = 'https://ig.me/m/memosilva.fit';
+
+const rastrear = (ev, datos) => { try { window.fbq && fbq('track', ev, datos || {}); } catch(e){} };
+const propio = (ev, datos) => { try { window.fbq && fbq('trackCustom', ev, datos || {}); } catch(e){} };
+
+/* ===== Menú en celular ===== */
+const btnMenu = document.getElementById('btn-menu'), panel = document.getElementById('panel');
+if (btnMenu) btnMenu.addEventListener('click', () => {
+  const abierto = panel.classList.toggle('abierto');
+  btnMenu.setAttribute('aria-expanded', abierto);
+  document.body.style.overflow = abierto ? 'hidden' : '';
+});
+
+/* ===== Clics que llevan al video de la landing ===== */
+document.querySelectorAll('a[href^="' + LANDING + '"]').forEach(a => a.addEventListener('click', () => propio('IrAlVideo', { desde: location.pathname })));
+document.querySelectorAll('a[href^="https://ig.me/"],a[href*="instagram.com/memosilva.fit"]').forEach(a => a.addEventListener('click', () => rastrear('Contact', { content_name: 'Instagram sitio' })));
+
+/* ===== Entrevistas en video ===== */
+const ENTREVISTAS = [
+  { id:'charlie', nombre:'Carlos “Charlie” Contreras', etiqueta:'Hyrox',                     cita:'“Fueron 10 años en donde no toqué una caminadora.”' },
+  { id:'horacio', nombre:'Horacio',                    etiqueta:'Hyrox Dobles',              cita:'“En las clases sentía que iba progresando, pero tal vez en otros aspectos.”' },
+  { id:'gerardo', nombre:'Gerardo',                    etiqueta:'Primer maratón',            cita:'“Sub 4 horas. Hice 3:59 con 30 segundos.”' },
+  { id:'mel',     nombre:'Melissa Aguilar',            etiqueta:'Rumbo a su primer maratón', cita:'“Nunca creí haber corrido tantas distancias como lo hago hoy.”' },
+  { id:'alex',    nombre:'Alex González',              etiqueta:'Primer maratón',            cita:'“Yo fui asmático de niño, jamás me hubiera visto corriendo.”' },
+  { id:'jazmin',  nombre:'Jazmín García',              etiqueta:'Medio maratón y Hyrox',     cita:'“Mi último coach: si no te ibas a vomitar, no habías entrenado bien.”' },
+  { id:'alfredo', nombre:'Alfredo Moreno',             etiqueta:'De Hyrox a Ironman',        cita:'“Lo hice una semana y no tenía energía ni para vivir conmigo mismo.”' }
+];
+const HISTORIAS = [
+  { id:'luis',      nombre:'Luis Morales',      dato:'Hyrox Pro Dobles: de 1:48 a 1:20 h', extra:'28 min menos en 8 meses, sin lesionarse', n:12 },
+  { id:'alfonso',   nombre:'Alfonso Quevedo',   dato:'Hyrox: de 2:27 a 1:28 h',      extra:'Y de 104 a 94 kg',                         n:2 },
+  { id:'abraham',   nombre:'Abraham Ibarra',    dato:'Medio maratón: 33 min menos',  extra:'De 2:42:00 a 2:09:53 en 5 meses',          n:6 },
+  { id:'jose',      nombre:'José Canales',      dato:'Peso muerto de 330 a 500 lb',  extra:'Y el Ultra Coahuila sin dejar el futbol',  n:14, videos:[2,5,7] },
+  { id:'christian', nombre:'Christian Quezada', dato:'Ironman 70.3 Monterrey',       extra:'Después Hyrox y el Ultra 30K de Coahuila', n:13 },
+  { id:'polo',      nombre:'Polo Canales',      dato:'Más fuerza y mejor glucosa',   extra:'Aunque viaja seguido por trabajo',         n:11, videos:[2,4,7,10] }
+];
+
+const botonVideo = '<a class="btn" href="' + LANDING + '">Quiero algo así: ver el video</a>';
+
+const caja = document.getElementById('entrevistas');
+if (caja) {
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="reproductor" id="reproductor" role="dialog" aria-modal="true" aria-label="Entrevista">' +
+    '<div class="encabezado"><span id="rep-nombre"></span><button class="cerrar" id="rep-cerrar" type="button" aria-label="Cerrar">×</button></div>' +
+    '<video id="rep-video" controls playsinline preload="none"></video><div class="abajo">' + botonVideo + '</div></div>');
+  const rep = document.getElementById('reproductor'), repVideo = document.getElementById('rep-video');
+  const lista = caja.dataset.cuantas ? ENTREVISTAS.slice(0, +caja.dataset.cuantas) : ENTREVISTAS;
+  lista.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'tarjeta video'; b.type = 'button';
+    b.setAttribute('aria-label', 'Ver la entrevista de ' + e.nombre);
+    b.innerHTML = '<img src="' + MEDIOS + 'entrevistas/' + e.id + '.jpg" alt="" loading="lazy" width="720" height="1280">' +
+      '<span class="etiqueta">' + e.etiqueta + '</span>' +
+      '<div class="pie"><div class="cita">' + e.cita + '</div>' +
+      '<div class="quien"><span>' + e.nombre + '</span><i aria-hidden="true">▶</i></div></div><span class="anillo"></span>';
+    b.addEventListener('click', () => {
+      document.getElementById('rep-nombre').textContent = e.nombre;
+      repVideo.poster = MEDIOS + 'entrevistas/' + e.id + '.jpg';
+      repVideo.src = MEDIOS + 'entrevistas/' + e.id + '.mp4';
+      rep.classList.add('abierto'); document.body.style.overflow = 'hidden';
+      repVideo.play().catch(() => {});
+      rastrear('ViewContent', { content_name: 'Entrevista ' + e.nombre });
+    });
+    caja.appendChild(b);
+  });
+  const cerrarRep = () => { repVideo.pause(); repVideo.removeAttribute('src'); repVideo.load(); rep.classList.remove('abierto'); document.body.style.overflow = ''; };
+  document.getElementById('rep-cerrar').addEventListener('click', cerrarRep);
+  rep.addEventListener('click', ev => { if (ev.target === rep) cerrarRep(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && rep.classList.contains('abierto')) cerrarRep(); });
+}
+
+/* ===== Historias (carruseles) con visor ===== */
+const carril = document.getElementById('historias');
+if (carril) {
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Historia de un atleta">' +
+    '<div class="barras" id="barras"></div>' +
+    '<div class="encabezado"><span id="visor-nombre"></span><button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button></div>' +
+    '<div class="medio" id="medio"></div>' +
+    '<button class="zona atras" id="atras" type="button" aria-label="Anterior"></button>' +
+    '<button class="zona adelante" id="adelante" type="button" aria-label="Siguiente"></button>' +
+    '<div class="abajo">' + botonVideo + '</div></div>');
+
+  HISTORIAS.forEach((h, i) => {
+    const b = document.createElement('button');
+    b.className = 'tarjeta'; b.type = 'button';
+    b.setAttribute('aria-label', 'Ver la historia de ' + h.nombre);
+    b.innerHTML = '<img src="' + MEDIOS + 'historias/' + h.id + '/01.jpg" alt="" loading="lazy" width="720" height="900">' +
+      '<div class="pie"><div class="dato">' + h.dato + '</div><div class="extra">' + h.extra + '</div>' +
+      '<div class="quien"><span>' + h.nombre + '</span><i aria-hidden="true">▶</i></div></div><span class="anillo"></span>';
+    b.addEventListener('click', () => abrir(i));
+    carril.appendChild(b);
+  });
+
+  const visor = document.getElementById('visor'), medio = document.getElementById('medio'), barras = document.getElementById('barras');
+  let actual = 0, lamina = 0, timer = null, inicio = 0, restante = 0, pausado = false;
+  const DURA = 7000;
+  const ruta = (h, k) => MEDIOS + 'historias/' + h.id + '/' + String(k).padStart(2,'0') + ((h.videos||[]).includes(k) ? '.mp4' : '.jpg');
+
+  function abrir(i){ actual = i; lamina = 1; visor.classList.add('abierto'); document.body.style.overflow = 'hidden'; rastrear('ViewContent', { content_name: 'Historia ' + HISTORIAS[i].nombre }); mostrar(); }
+  function cerrar(){ clearTimeout(timer); visor.classList.remove('abierto'); document.body.style.overflow = ''; medio.innerHTML = ''; }
+  function mostrar(){
+    clearTimeout(timer); pausado = false;
+    const h = HISTORIAS[actual];
+    document.getElementById('visor-nombre').textContent = h.nombre;
+    barras.innerHTML = '';
+    for (let k = 1; k <= h.n; k++) { const i = document.createElement('i'); const b = document.createElement('b'); if (k < lamina) b.style.width = '100%'; i.appendChild(b); barras.appendChild(i); }
+    const src = ruta(h, lamina), esVideo = src.endsWith('.mp4');
+    medio.innerHTML = esVideo ? '<video src="' + src + '" autoplay muted playsinline></video>' : '<img src="' + src + '" alt="Lámina ' + lamina + ' de ' + h.n + ' de la historia de ' + h.nombre + '">';
+    const barra = barras.children[lamina-1].firstChild;
+    if (esVideo) {
+      const v = medio.querySelector('video');
+      v.addEventListener('timeupdate', () => { if (v.duration) barra.style.width = (v.currentTime / v.duration * 100) + '%'; });
+      v.addEventListener('ended', siguiente);
+      v.play().catch(() => {});
+    } else { restante = DURA; correr(barra); }
+    if (lamina < h.n) { const s = ruta(h, lamina+1); if (!s.endsWith('.mp4')) { const im = new Image(); im.src = s; } }
+  }
+  function correr(barra){
+    inicio = performance.now();
+    const base = DURA - restante;
+    barra.style.transition = 'none'; barra.style.width = (base / DURA * 100) + '%';
+    requestAnimationFrame(() => { barra.style.transition = 'width ' + restante + 'ms linear'; barra.style.width = '100%'; });
+    timer = setTimeout(siguiente, restante);
+  }
+  function pausar(){
+    if (pausado) return; pausado = true;
+    const v = medio.querySelector('video'); if (v) { v.pause(); return; }
+    clearTimeout(timer); restante = Math.max(0, restante - (performance.now() - inicio));
+    const barra = barras.children[lamina-1].firstChild; const w = getComputedStyle(barra).width; barra.style.transition = 'none'; barra.style.width = w;
+  }
+  function seguir(){
+    if (!pausado) return; pausado = false;
+    const v = medio.querySelector('video'); if (v) { v.play().catch(()=>{}); return; }
+    correr(barras.children[lamina-1].firstChild);
+  }
+  function siguiente(){
+    const h = HISTORIAS[actual];
+    if (lamina < h.n) { lamina++; mostrar(); }
+    else if (actual < HISTORIAS.length - 1) { actual++; lamina = 1; rastrear('ViewContent', { content_name: 'Historia ' + HISTORIAS[actual].nombre }); mostrar(); }
+    else cerrar();
+  }
+  function anterior(){
+    if (lamina > 1) { lamina--; mostrar(); }
+    else if (actual > 0) { actual--; lamina = HISTORIAS[actual].n; mostrar(); }
+    else mostrar();
+  }
+  let presion = null, largo = false;
+  ['atras','adelante'].forEach(id => {
+    const z = document.getElementById(id);
+    z.addEventListener('pointerdown', () => { largo = false; presion = setTimeout(() => { largo = true; pausar(); }, 220); });
+    z.addEventListener('pointerup', () => { clearTimeout(presion); if (largo) { seguir(); return; } id === 'atras' ? anterior() : siguiente(); });
+    z.addEventListener('pointerleave', () => { clearTimeout(presion); if (largo) { seguir(); largo = false; } });
+    z.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('abierto')) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'ArrowRight') siguiente();
+    if (e.key === 'ArrowLeft') anterior();
+  });
+  let y0 = null;
+  visor.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive:true });
+  visor.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) cerrar(); y0 = null; });
+}
+
+/* ===== Podcast: buscador y "ver todos" ===== */
+const todos = document.getElementById('todos-episodios');
+if (todos) {
+  const items = [...todos.querySelectorAll('.episodio')];
+  const MOSTRAR = 20; let expandido = false;
+  const btn = document.getElementById('ver-mas'), q = document.getElementById('buscar');
+  const pintar = () => {
+    const t = (q.value || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    let visibles = 0;
+    items.forEach(el => {
+      const coincide = !t || el.dataset.busca.includes(t);
+      const mostrar = coincide && (t || expandido || visibles < MOSTRAR);
+      el.classList.toggle('oculto', !mostrar);
+      if (coincide) visibles++;
+    });
+    btn.hidden = !!t || expandido || items.length <= MOSTRAR;
+  };
+  btn.addEventListener('click', () => { expandido = true; pintar(); });
+  q.addEventListener('input', pintar);
+  pintar();
+}
+})();
