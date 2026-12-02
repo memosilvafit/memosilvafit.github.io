@@ -19,6 +19,9 @@ import xml.etree.ElementTree as ET
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, 'docs')
 DOMINIO = 'https://memosilva.fit'
+# False mientras memosilva.fit siga apuntando al WordPress: el sitio se revisa en memosilvafit.github.io sin que Google lo indexe.
+# Cambiar a True el día que se mueva el DNS (agrega el archivo CNAME y quita el noindex).
+EN_DOMINIO = False
 FEED_PODCAST = 'https://anchor.fm/s/1077f7864/podcast/rss'
 SPOTIFY = 'https://open.spotify.com/show/00pWQM6EIHqTI5yVYDNjdq'
 APPLE = 'https://podcasts.apple.com/mx/podcast/m%C3%A1s-all%C3%A1-del-fitness/id1765238703'
@@ -179,6 +182,7 @@ def pagina(contenido, titulo, descripcion, ruta, activo='', imagen='', tipo='web
                   'ANIO': str(date.today().year),
                   'JSONLD': ('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False)) if jsonld else ''}
     for k, v in reemplazos.items(): out = out.replace('{{%s}}' % k, v)
+    if not EN_DOMINIO: out = out.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
     return out.replace('{{CONTENIDO}}', contenido)
 
 def escribir(ruta, texto):
@@ -288,8 +292,11 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (DOMINIO, r, hoy_iso, pr) for r, pr in mapa if r != '/404/') +
         '</urlset>\n')
-    open(os.path.join(SALIDA, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % DOMINIO)
-    open(os.path.join(SALIDA, 'CNAME'), 'w').write('memosilva.fit\n')
+    if EN_DOMINIO:
+        open(os.path.join(SALIDA, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % DOMINIO)
+        open(os.path.join(SALIDA, 'CNAME'), 'w').write('memosilva.fit\n')
+    else:
+        open(os.path.join(SALIDA, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
     open(os.path.join(SALIDA, '.nojekyll'), 'w').write('')
     # 404 en la raíz (GitHub Pages la busca ahí)
     if os.path.exists(os.path.join(SALIDA, '404', 'index.html')):
