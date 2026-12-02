@@ -6,7 +6,7 @@
 <title>Resultados y testimonios · Coaching 1-1 con Memo Silva</title>
 <meta name="description" content="Corredores y atletas de Hyrox que bajaron sus tiempos y ganaron fuerza con coaching 1-1 en línea. Sus historias, sus números y sus palabras.">
 <link rel="canonical" href="https://memosilva.fit/resultados/">
-<meta name="theme-color" content="#050d22">
+<meta name="theme-color" content="#0a0b0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Memo Silva">
 <meta property="og:locale" content="es_MX">
@@ -18,10 +18,11 @@
 <link rel="icon" type="image/svg+xml" href="/assets/marca/isotipo-rl-fondo-azul.svg">
 <link rel="apple-touch-icon" href="/assets/marca/isotipo-rl-blanco.png">
 <link rel="alternate" type="application/rss+xml" title="Blog de Memo Silva" href="/blog/feed.xml">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css?v=202612021301">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css?v=202612021310">
 
 <!-- Píxel de Meta -->
 <script>
@@ -34,19 +35,21 @@ fbq('track','PageView');
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Memo Silva, inicio"><img src="/assets/marca/logo-run-lift-blanco.svg" alt="Run & Lift" width="120" height="28"></a>
-    <nav class="menu" aria-label="Principal">
+    <nav class="menu izq" aria-label="Principal">
       <a href="https://coaching.memosilva.fit/">Coaching 1-1</a>
       <a href="/resultados/" aria-current="page">Resultados</a>
       <a href="/sobre-mi/">Quién soy</a>
-      <a href="/podcast/">Podcast</a>
-      <a href="/blog/">Blog</a>
     </nav>
     <div class="acciones">
-      <a class="btn chico" href="https://coaching.memosilva.fit/">Ver el video</a>
-      <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="menu der" aria-label="Contenido">
+        <a href="/podcast/">Podcast</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a class="btn chico blanco" href="https://coaching.memosilva.fit/">Ver el video</a>
+      <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -65,7 +68,7 @@ fbq('track','PageView');
 <section class="hero pagina">
   <div class="wrap">
     <span class="eyebrow">Resultados</span>
-    <h1 style="max-width:900px">Atletas que <span class="acento">se desatoraron</span></h1>
+    <h1 style="max-width:900px">Atletas que <span class="degradado">se desatoraron</span></h1>
     <p class="lead">Ninguno es atleta profesional. Tienen trabajo, familia y poco tiempo. Esto es lo que lograron con un plan hecho para ellos.</p>
   </div>
 </section>
@@ -75,7 +78,7 @@ fbq('track','PageView');
     <div class="cabeza">
       <div>
         <span class="eyebrow">En sus palabras</span>
-        <h2>Un minuto <span class="acento">con cada uno</span></h2>
+        <h2>Un minuto <span class="degradado">con cada uno</span></h2>
       </div>
       <p class="lead">Toca un video y súbele al volumen.</p>
     </div>
@@ -88,11 +91,18 @@ fbq('track','PageView');
     <div class="cabeza">
       <div>
         <span class="eyebrow">Historias</span>
-        <h2>Los números <span class="acento">de cada uno</span></h2>
+        <h2>Los números <span class="degradado">de cada uno</span></h2>
       </div>
       <p class="lead">Toca una historia para verla completa.</p>
     </div>
     <div class="carril" id="historias"></div>
+    <div class="control" data-carril="historias">
+      <div class="progreso"><b></b></div>
+      <div class="flechas">
+        <button type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -101,7 +111,7 @@ fbq('track','PageView');
     <div class="cabeza">
       <div>
         <span class="eyebrow">Casos</span>
-        <h2>De dónde venían <span class="acento">y a dónde llegaron</span></h2>
+        <h2>De dónde venían <span class="degradado">y a dónde llegaron</span></h2>
       </div>
     </div>
     <div class="casos">
@@ -155,7 +165,7 @@ fbq('track','PageView');
 <section class="sep cierre">
   <div class="wrap">
     <span class="eyebrow">Tu turno</span>
-    <h2 style="margin-top:12px">¿Quieres un resultado <span class="acento">así?</span></h2>
+    <h2 style="margin-top:12px">¿Quieres un resultado <span class="degradado">así?</span></h2>
     <p class="lead">Empieza por el video: 10 minutos para que sepas cómo trabajo y si es para ti.</p>
     <div class="botones"><a class="btn" href="https://coaching.memosilva.fit/">Ver el video</a></div>
   </div>
@@ -167,7 +177,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div>
       <img src="/assets/marca/logo-run-lift-blanco.svg" alt="Run & Lift" width="120" height="28" style="height:20px;width:auto">
-      <p style="margin-top:14px;max-width:340px">Coaching 1-1 en línea para corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan.</p>
+      <p style="margin-top:16px;max-width:340px;color:var(--muted)">Coaching 1-1 en línea para corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan.</p>
     </div>
     <div class="cols">
       <div>
@@ -200,6 +210,6 @@ fbq('track','PageView');
     <div class="base"><span>© 2026 Memo Silva · Run &amp; Lift</span><a href="/privacidad/">Aviso de privacidad</a></div>
   </div>
 </footer>
-<script src="/assets/sitio.js?v=202612021301" defer></script>
+<script src="/assets/sitio.js?v=202612021310" defer></script>
 </body>
 </html>

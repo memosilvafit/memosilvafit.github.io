@@ -6,7 +6,7 @@
 <title>Memo Silva · Coaching 1-1 para corredores y atletas de Hyrox</title>
 <meta name="description" content="Coaching 1-1 en línea para correr más rápido y más lejos sin perder tu fuerza. Carrera, fuerza y nutrición en un solo plan, revisado cada semana.">
 <link rel="canonical" href="https://memosilva.fit/">
-<meta name="theme-color" content="#050d22">
+<meta name="theme-color" content="#0a0b0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Memo Silva">
 <meta property="og:locale" content="es_MX">
@@ -18,10 +18,11 @@
 <link rel="icon" type="image/svg+xml" href="/assets/marca/isotipo-rl-fondo-azul.svg">
 <link rel="apple-touch-icon" href="/assets/marca/isotipo-rl-blanco.png">
 <link rel="alternate" type="application/rss+xml" title="Blog de Memo Silva" href="/blog/feed.xml">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css?v=202612021301">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css?v=202612021310">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://memosilva.fit/#memo", "name": "Memo Silva", "alternateName": "Guillermo Silva", "jobTitle": "Coach de atletas híbridos", "url": "https://memosilva.fit/sobre-mi/", "image": "https://memosilva.fit/assets/fotos/memo-hibrido-chaleco.jpg", "sameAs": ["https://www.instagram.com/memosilva.fit/", "https://www.youtube.com/@gsilvarojas", "https://www.tiktok.com/@gsilvarojas", "https://open.spotify.com/show/00pWQM6EIHqTI5yVYDNjdq"]}, {"@type": "WebSite", "name": "Memo Silva", "url": "https://memosilva.fit/", "inLanguage": "es-MX", "publisher": {"@id": "https://memosilva.fit/#memo"}}]}</script>
 <!-- Píxel de Meta -->
 <script>
@@ -34,19 +35,21 @@ fbq('track','PageView');
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Memo Silva, inicio"><img src="/assets/marca/logo-run-lift-blanco.svg" alt="Run & Lift" width="120" height="28"></a>
-    <nav class="menu" aria-label="Principal">
+    <nav class="menu izq" aria-label="Principal">
       <a href="https://coaching.memosilva.fit/">Coaching 1-1</a>
       <a href="/resultados/">Resultados</a>
       <a href="/sobre-mi/">Quién soy</a>
-      <a href="/podcast/">Podcast</a>
-      <a href="/blog/">Blog</a>
     </nav>
     <div class="acciones">
-      <a class="btn chico" href="https://coaching.memosilva.fit/">Ver el video</a>
-      <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="menu der" aria-label="Contenido">
+        <a href="/podcast/">Podcast</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a class="btn chico blanco" href="https://coaching.memosilva.fit/">Ver el video</a>
+      <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -62,83 +65,136 @@ fbq('track','PageView');
 </nav>
 
 <main id="contenido">
-<section class="hero">
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow">Coaching 1-1 para atletas híbridos</span>
-      <h1>Corre más rápido y más lejos <span class="acento">sin perder tu fuerza.</span></h1>
-      <p class="lead">Soy Memo Silva. Entreno en línea a corredores y atletas de Hyrox con un solo plan para carrera, fuerza y nutrición, y lo reviso contigo cada semana.</p>
-      <div class="botones">
-        <a class="btn" href="https://coaching.memosilva.fit/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver el video de 10 minutos</a>
-        <a class="btn sec" href="/resultados/">Ver resultados</a>
-      </div>
-      <p class="nota">En el video te explico cómo trabajo, te enseño tres casos y te digo para quién no es.</p>
-    </div>
-    <div class="foto"><img src="/assets/fotos/memo-hibrido-chaleco.jpg" alt="Memo Silva entrenando con chaleco de peso" width="1400" height="933" fetchpriority="high"></div>
-  </div>
+<section class="portada">
+  <div class="fondo"><img src="/assets/fotos/memo-hibrido-chaleco.jpg" alt="" width="1400" height="933" fetchpriority="high"></div>
   <div class="wrap">
-    <div class="cifras">
+    <span class="eyebrow etq">Coaching 1-1 con Memo Silva</span>
+    <h1>Corre más rápido y más lejos <span class="degradado">sin perder tu fuerza</span></h1>
+    <p class="lead">Un solo plan para carrera, fuerza y nutrición, hecho con tus datos y revisado contigo cada semana.</p>
+    <div class="botones">
+      <a class="btn" href="https://coaching.memosilva.fit/">Ver el video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn sec" href="/resultados/">Ver resultados</a>
+    </div>
+    <p class="prueba">Unos 40 atletas 1-1 · Coaching en línea desde 2017</p>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="cifras revelar">
       <div class="cifra"><b>2017</b><span>haciendo coaching en línea</span></div>
       <div class="cifra"><b>~40</b><span>atletas 1-1 hoy</span></div>
       <div class="cifra"><b>10</b><span>carreras de Hyrox completadas</span></div>
       <div class="cifra"><b>117</b><span>episodios del podcast</span></div>
     </div>
     <p class="marcas">Parte del equipo de <b>Complete Human Performance</b> de Alex Viada · Trabajo con <b>adidas</b>, <b>Red Bull</b> y <b>Gatorade</b></p>
+
+    <div class="beneficios revelar" style="margin-top:72px">
+      <div><h3>Un solo plan</h3><p>Carrera, fuerza, estaciones y nutrición</p></div>
+      <div><h3>Revisado cada semana</h3><p>Check-in y ajustes con tus datos reales</p></div>
+      <div><h3>Hecho a tu medida</h3><p>Tus ritmos y cargas salen de tus pruebas</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="brillo" style="padding-top:24px">
+  <div class="wrap">
+    <div class="cabeza revelar">
+      <h2>Un solo coach para <span class="degradado">todo tu entrenamiento</span></h2>
+      <p class="lead">Nadie te manda intervalos el martes mientras otro te pone pierna pesada el mismo día.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tarjeta-g revelar">
+        <div class="fondo"><img src="/assets/fotos/memo-hyrox-sled.jpg" alt="" loading="lazy" width="933" height="1400"></div>
+        <div class="mock" aria-hidden="true">
+          <div class="dias"><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i><i class="hoy">J</i><i>V</i><i>S</i><i>D</i></div>
+          <b>Jueves · Semana 3</b>
+          <ul>
+            <li><span>CARRERA</span>6 × 1 km a ritmo de umbral</li>
+            <li><span>FUERZA</span>Sentadilla 4 × 5</li>
+            <li><span>ESTACIÓN</span>Sled push 4 × 25 m</li>
+          </ul>
+        </div>
+        <h3>Nunca vuelves a adivinar qué toca</h3>
+        <p>Bloques de 3 o 4 semanas con carrera, fuerza y estaciones acomodadas a tus días, tu trabajo y tus viajes.</p>
+      </article>
+
+      <article class="tarjeta-g azul revelar">
+        <div class="semaforo" aria-hidden="true">
+          <div><i style="color:#58ff7a;background:#58ff7a"></i><span><b>Verde.</b> Todo bien, seguimos.</span></div>
+          <div><i style="color:#ffd84d;background:#ffd84d"></i><span><b>Amarillo.</b> Hay que ajustar algo.</span></div>
+          <div><i style="color:#ff6b6b;background:#ff6b6b"></i><span><b>Rojo.</b> Agendamos una llamada.</span></div>
+        </div>
+        <h3>Check-in el domingo,<br>semáforo el miércoles</h3>
+        <p>Reviso tus resultados cada semana. Si tus ritmos no salen, no te digo “hazlo como sientas”: ajustamos los números.</p>
+      </article>
+    </div>
+
+    <div class="ancha revelar">
+      <div class="fondo"><img src="/assets/fotos/memo-hyrox-lunges.jpg" alt="" loading="lazy" width="1400" height="933"></div>
+      <div>
+        <h3>Un coach contigo<br>en cada bloque</h3>
+        <p>Videollamada cada mes para revisar a fondo cómo vas. Si dos semanas seguidas no te da la vida, recortamos o movemos días.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="sep">
   <div class="wrap">
-    <div class="cabeza">
-      <div>
-        <span class="eyebrow">Resultados</span>
-        <h2>Gente con trabajo y poco tiempo, <span class="acento">igual que tú</span></h2>
-      </div>
-      <p class="lead">Ninguno es atleta profesional.</p>
+    <div class="cabeza revelar">
+      <span class="eyebrow">Resultados</span>
+      <h2>Gente con trabajo y poco tiempo, <span class="degradado">igual que tú</span></h2>
     </div>
-    <div class="resultados">
+    <div class="resultados revelar">
       <div class="resultado"><span class="que">Hyrox Dallas</span><div class="num">2:27<i>→</i>1:17</div><p>En dos años. Y de 104 a 86 kg.</p><span class="quien">Alfonso Quevedo</span></div>
       <div class="resultado"><span class="que">Hyrox Pro Dobles</span><div class="num">1:48<i>→</i>1:20</div><p>28 minutos menos en 8 meses, sin lesionarse.</p><span class="quien">Luis Morales</span></div>
       <div class="resultado"><span class="que">Peso muerto</span><div class="num">330<i>→</i>500 lb</div><p>Y una milla abajo de 6 minutos, sin dejar el futbol.</p><span class="quien">José Canales</span></div>
       <div class="resultado"><span class="que">Medio maratón</span><div class="num">2:42<i>→</i>2:09</div><p>33 minutos menos en 5 meses.</p><span class="quien">Abraham Ibarra</span></div>
     </div>
 
-    <div class="cabeza" style="margin:56px 0 22px">
-      <div>
-        <span class="eyebrow">En sus palabras</span>
-        <h2>Un minuto <span class="acento">con cada uno</span></h2>
-      </div>
-      <p class="lead">Súbele al volumen.</p>
+    <div class="cabeza revelar" style="margin:88px 0 32px">
+      <span class="eyebrow">En sus palabras</span>
+      <h2>Un minuto con cada uno</h2>
+      <p class="lead">Toca un video y súbele al volumen.</p>
     </div>
     <div class="carril videos" id="entrevistas"></div>
-    <a class="mas-link" href="/resultados/">Ver todos los resultados →</a>
+    <div class="control" data-carril="entrevistas">
+      <div class="progreso"><b></b></div>
+      <div class="flechas">
+        <button type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="centro"><a class="mas-link" href="/resultados/">Ver todos los resultados</a></div>
   </div>
 </section>
 
-<section class="sep">
-  <div class="wrap metodo">
-    <div class="foto"><img src="/assets/fotos/memo-hyrox-sled.jpg" alt="Memo Silva empujando el sled en Hyrox" loading="lazy" width="933" height="1400"></div>
-    <div>
+<section class="sep brillo">
+  <div class="wrap">
+    <div class="cabeza revelar" style="margin-bottom:0">
       <span class="eyebrow">Cómo trabajo</span>
-      <h2 style="margin-top:12px">Un solo coach para <span class="acento">todo tu entrenamiento</span></h2>
-      <p class="lead" style="margin-top:18px">Carrera, fuerza, estaciones y nutrición salen del mismo plan. Nadie te manda intervalos el martes mientras otro te pone pierna pesada el mismo día.</p>
-      <div class="lista">
-        <div class="item"><span class="ico">01</span><div><h3>Semana de pruebas</h3><p>Medimos tu fuerza y tus velocidades de carrera. De ahí salen tus ritmos y tus cargas: el programa se adapta a ti, no tú al programa.</p></div></div>
-        <div class="item"><span class="ico">02</span><div><h3>Bloques revisados cada semana</h3><p>Programo en bloques de 3 o 4 semanas, pero reviso tus resultados cada semana. Si tus ritmos no salen, ajustamos los números.</p></div></div>
-        <div class="item"><span class="ico">03</span><div><h3>Dos apps, todos tus datos</h3><p>Una para la fuerza, con video de cada ejercicio y registro de tus cargas. Otra para la carrera, conectada a tu reloj: veo tus ritmos y tu frecuencia cardiaca.</p></div></div>
-        <div class="item"><span class="ico">04</span><div><h3>Check-in cada domingo</h3><p>Cómo te sentiste, qué completaste y cómo vas con la nutrición. Si dos semanas seguidas no te da la vida, recortamos o movemos días.</p></div></div>
-        <div class="item"><span class="ico">05</span><div><h3>Semáforo los miércoles</h3><p>Te llega por WhatsApp. Verde: todo bien. Amarillo: hay que ajustar algo. Rojo: necesitas ayuda y agendamos una llamada.</p></div></div>
-        <div class="item"><span class="ico">06</span><div><h3>Videollamada cada mes</h3><p>Tú y yo revisamos a fondo cómo vas y hacia dónde sigue el plan.</p></div></div>
-      </div>
+      <h2>¿Por qué <span class="degradado">Run&nbsp;&amp;&nbsp;Lift?</span></h2>
     </div>
+    <div class="porque">
+      <div class="revelar"><span class="eyebrow etq">Semana de pruebas</span><h3>Tus ritmos y tus cargas</h3><p>Medimos tu fuerza y tus velocidades de carrera. El programa se adapta a ti, no tú al programa.</p></div>
+      <div class="revelar"><span class="eyebrow etq">Dos apps</span><h3>Todos tus datos en un lugar</h3><p>La fuerza, con video de cada ejercicio. La carrera, conectada a tu reloj: veo tus ritmos y tu frecuencia cardiaca.</p></div>
+      <div class="revelar"><span class="eyebrow etq">Coaching real</span><h3>Reviso tu semana, cada semana</h3><p>Check-in el domingo, semáforo el miércoles y videollamada cada mes.</p></div>
+      <div class="revelar"><span class="eyebrow etq">Nutrición</span><h3>Metas y estrategia de carrera</h3><p>Metas y menú en tu app. Para la carrera: carga de carbohidratos y geles que ensayas antes del día.</p></div>
+    </div>
+    <div class="linea-v" aria-hidden="true"></div>
+    <div class="centro"><a class="btn" href="https://coaching.memosilva.fit/">Ver el video</a></div>
   </div>
 </section>
 
 <section class="sep">
   <div class="wrap">
-    <span class="eyebrow">Para quién es</span>
-    <h2 style="margin-top:12px">No es para todos, <span class="acento">y prefiero decírtelo</span></h2>
-    <div class="dos">
+    <div class="cabeza revelar">
+      <span class="eyebrow">Para quién es</span>
+      <h2>No es para todos, <span class="degradado">y prefiero decírtelo</span></h2>
+    </div>
+    <div class="dos revelar">
       <div class="caja si">
         <h3>Es para ti si…</h3>
         <ul>
@@ -157,43 +213,75 @@ fbq('track','PageView');
         </ul>
       </div>
     </div>
-    <p class="nota" style="font-size:16px;margin-top:20px">¿Tienes una lesión? Podemos trabajar alrededor de ella para que regreses sin dolor, con el alta de tu médico.</p>
   </div>
 </section>
 
 <section class="sep">
   <div class="wrap memo">
-    <div class="foto"><img src="/assets/fotos/memo-hyrox-lunges.jpg" alt="Memo Silva compitiendo en Hyrox" loading="lazy" width="1400" height="933"></div>
-    <div>
+    <div class="foto revelar"><img src="/assets/fotos/memo-fuerza-deadlift.jpg" alt="Memo Silva haciendo peso muerto" loading="lazy" width="784" height="1400"></div>
+    <div class="revelar">
       <span class="eyebrow">Quién te entrena</span>
-      <h2 style="margin-top:12px">Soy Memo Silva</h2>
+      <h2>Soy Memo Silva</h2>
       <p>Hago coaching en línea desde 2017. Estudié Ingeniería Mecánica Eléctrica, hoy estudio la licenciatura en Ciencias del Deporte y formo parte del equipo de <strong>Alex Viada</strong> en Complete Human Performance.</p>
       <p>Todo lo que programo, primero lo pruebo yo: <strong>4 maratones, 500 lb de peso muerto y 10 carreras de Hyrox.</strong></p>
-      <a class="mas-link" href="/sobre-mi/">Mi trayectoria →</a>
+      <a class="mas-link" href="/sobre-mi/">Mi trayectoria</a>
     </div>
   </div>
 </section>
 
-<section class="sep">
+<section class="sep brillo izq">
   <div class="wrap">
-    <div class="cabeza">
-      <div>
-        <span class="eyebrow">Podcast</span>
-        <h2>Más Allá <span class="acento">del Fitness</span></h2>
-      </div>
+    <div class="cabeza revelar">
+      <span class="eyebrow">Podcast</span>
+      <h2>Más Allá <span class="degradado">del Fitness</span></h2>
       <p class="lead">Mitos, evidencia y conversaciones con referentes del deporte en México y Latinoamérica.</p>
     </div>
-    <div class="episodios tres"><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/117--El-Boom-de-Hyrox-en-Mxico-y-la-Nueva-Temporada-26-27-Qu-esperar--con-Nuo-Prez-Pla-e3o86h5" target="_blank" rel="noopener" data-busca="117. el boom de hyrox en mexico y la nueva temporada 26-27 ¿que esperar? con nuno perez-pla"><span class="n">117</span><span class="t">El Boom de Hyrox en México y la Nueva Temporada 26-27 ¿Qué esperar? con Nuño Pérez-Pla</span><span class="m">2 sep 2026 · 1 h 18 min</span></a><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/116--Qu-son-los-pptidos--con-Jero-de-la-Peza-e3msu7s" target="_blank" rel="noopener" data-busca="116. ¿que son los peptidos? con jero de la peza"><span class="n">116</span><span class="t">¿Qué son los péptidos? con Jero de la Peza</span><span class="m">12 ago 2026 · 39 min</span></a><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/115-Primer-Maratn-Sub-2hrs--Hyrox-World-Championships-Estocolmo-2026--Enhanced-Games-y-el-Mundial-e3m569d" target="_blank" rel="noopener" data-busca="115.primer maraton sub-2hrs, hyrox world championships estocolmo 2026, enhanced games y el mundial."><span class="n">115</span><span class="t">Primer Maratón Sub-2hrs, Hyrox World Championships Estocolmo 2026, Enhanced Games y el Mundial.</span><span class="m">18 jul 2026 · 1 h 44 min</span></a></div>
-    <a class="mas-link" href="/podcast/">Todos los episodios →</a>
+    <div class="revelar"><div class="episodios tres"><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/117--El-Boom-de-Hyrox-en-Mxico-y-la-Nueva-Temporada-26-27-Qu-esperar--con-Nuo-Prez-Pla-e3o86h5" target="_blank" rel="noopener" data-busca="117. el boom de hyrox en mexico y la nueva temporada 26-27 ¿que esperar? con nuno perez-pla"><span class="n">117</span><span class="t">El Boom de Hyrox en México y la Nueva Temporada 26-27 ¿Qué esperar? con Nuño Pérez-Pla</span><span class="m">2 sep 2026 · 1 h 18 min</span></a><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/116--Qu-son-los-pptidos--con-Jero-de-la-Peza-e3msu7s" target="_blank" rel="noopener" data-busca="116. ¿que son los peptidos? con jero de la peza"><span class="n">116</span><span class="t">¿Qué son los péptidos? con Jero de la Peza</span><span class="m">12 ago 2026 · 39 min</span></a><a class="episodio" href="https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/115-Primer-Maratn-Sub-2hrs--Hyrox-World-Championships-Estocolmo-2026--Enhanced-Games-y-el-Mundial-e3m569d" target="_blank" rel="noopener" data-busca="115.primer maraton sub-2hrs, hyrox world championships estocolmo 2026, enhanced games y el mundial."><span class="n">115</span><span class="t">Primer Maratón Sub-2hrs, Hyrox World Championships Estocolmo 2026, Enhanced Games y el Mundial.</span><span class="m">18 jul 2026 · 1 h 44 min</span></a></div></div>
+    <div class="centro"><a class="mas-link" href="/podcast/">Todos los episodios</a></div>
   </div>
 </section>
 
 
 
-<section class="sep cierre">
+<section class="claro">
+  <div class="wrap faq">
+    <div>
+      <span class="eyebrow">Preguntas</span>
+      <h2 style="margin-top:14px">Preguntas frecuentes</h2>
+    </div>
+    <div>
+      <details>
+        <summary>¿Qué pasa después de ver el video?</summary>
+        <p>Me escribes por Instagram y me cuentas qué te hizo sentido. Mi equipo te hace un par de preguntas sobre tu objetivo y agenda contigo una llamada para ver tu caso.</p>
+      </details>
+      <details>
+        <summary>¿Necesito experiencia?</summary>
+        <p>No. Jimena nunca había corrido y terminó su primer Hyrox. Lo que sí necesitas es constancia para registrar tus entrenamientos y hacer el check-in.</p>
+      </details>
+      <details>
+        <summary>¿En cuánto tiempo voy a ver resultados?</summary>
+        <p>Con una buena estructura se progresa rápido, pero no te voy a prometer un tiempo en un número de semanas. Trabajamos en bloques de 12 y los mejores resultados son de quienes se comprometen a largo plazo.</p>
+      </details>
+      <details>
+        <summary>¿Me sirve si viajo o tengo poco tiempo?</summary>
+        <p>Sí. El plan se ajusta a tu agenda. Polo viaja seguido por trabajo y entrena en hoteles o sin equipo cuando hace falta.</p>
+      </details>
+      <details>
+        <summary>Tengo una lesión, ¿puedo empezar?</summary>
+        <p>Sí. Trabajamos alrededor de la lesión para que regreses a entrenar sin dolor. Es algo que hago mucho, pero primero necesitas el alta de tu médico.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Lo platicamos en la llamada, cuando sepamos qué necesitas.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre brillo">
   <div class="wrap">
-    <span class="eyebrow">Siguiente paso</span>
-    <h2 style="margin-top:12px">Empieza por <span class="acento">el video</span></h2>
+    <span class="eyebrow etq">Siguiente paso</span>
+    <h2 style="margin-top:14px">Empieza por <span class="degradado">el video</span></h2>
     <p class="lead">Son 10 minutos. Si al final te hace sentido, me escribes por Instagram y mi equipo agenda una llamada contigo.</p>
     <div class="botones"><a class="btn" href="https://coaching.memosilva.fit/">Ver el video</a></div>
   </div>
@@ -205,7 +293,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div>
       <img src="/assets/marca/logo-run-lift-blanco.svg" alt="Run & Lift" width="120" height="28" style="height:20px;width:auto">
-      <p style="margin-top:14px;max-width:340px">Coaching 1-1 en línea para corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan.</p>
+      <p style="margin-top:16px;max-width:340px;color:var(--muted)">Coaching 1-1 en línea para corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan.</p>
     </div>
     <div class="cols">
       <div>
@@ -238,6 +326,6 @@ fbq('track','PageView');
     <div class="base"><span>© 2026 Memo Silva · Run &amp; Lift</span><a href="/privacidad/">Aviso de privacidad</a></div>
   </div>
 </footer>
-<script src="/assets/sitio.js?v=202612021301" defer></script>
+<script src="/assets/sitio.js?v=202612021310" defer></script>
 </body>
 </html>

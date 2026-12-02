@@ -205,7 +205,7 @@ def main():
     bloque_blog = ''
     if recientes_blog:
         bloque_blog = ('<section class="sep"><div class="wrap"><div class="cabeza"><div><span class="eyebrow">Blog</span>'
-                       '<h2>Lo último <span class="acento">del blog</span></h2></div></div><div class="posts">%s</div>'
+                       '<h2>Lo último <span class="degradado">del blog</span></h2></div></div><div class="posts">%s</div>'
                        '<a class="mas-link" href="/blog/">Ver todo el blog →</a></div></section>') % ''.join(tarjeta_post(p) for p in recientes_blog[:3])
     bloques = {
         'EPISODIOS_RECIENTES': '<div class="episodios tres">%s</div>' % ''.join(tarjeta_episodio(e) for e in eps[:3]),
@@ -248,11 +248,11 @@ def main():
     for p in lista_posts:
         ruta = '/blog/%s/' % p['slug']
         otros = [o for o in lista_posts if o['slug'] != p['slug']][:2]
-        portada = ('<div class="portada"><img src="%s" alt="" width="1400"></div>' % esc(p['imagen'])) if p['imagen'] and p['imagen'] not in p['cuerpo'][:400] else ''
+        portada = ('<div class="portada-post"><img src="%s" alt="" width="1400"></div>' % esc(p['imagen'])) if p['imagen'] and p['imagen'] not in p['cuerpo'][:400] else ''
         cuerpo = ('<article class="articulo"><div class="wrap angosto">'
                   '<span class="meta">%s · %s · %d min de lectura</span><h1>%s</h1><p class="lead">%s</p>%s'
                   '<div class="contenido" style="margin-top:32px">%s</div>'
-                  '<aside class="llamado"><span class="eyebrow">Coaching 1-1</span><h2>¿Quieres un plan <span class="acento">hecho para ti?</span></h2>'
+                  '<aside class="llamado"><span class="eyebrow">Coaching 1-1</span><h2>¿Quieres un plan <span class="degradado">hecho para ti?</span></h2>'
                   '<p>Entreno en línea a corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan, revisado cada semana. En este video te explico cómo trabajo.</p>'
                   '<div><a class="btn" href="%s">Ver el video</a></div></aside>'
                   '</div></article>') % (esc(p['categoria']), fecha_larga(p['fecha']), p['minutos'], esc(p['titulo']), esc(p['descripcion']),

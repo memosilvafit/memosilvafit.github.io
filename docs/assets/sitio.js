@@ -7,13 +7,25 @@ const IG = 'https://ig.me/m/memosilva.fit';
 const rastrear = (ev, datos) => { try { window.fbq && fbq('track', ev, datos || {}); } catch(e){} };
 const propio = (ev, datos) => { try { window.fbq && fbq('trackCustom', ev, datos || {}); } catch(e){} };
 
+/* ===== Barra superior: sólida al bajar ===== */
+const barra = document.getElementById('top'), btnMenu = document.getElementById('btn-menu'), panel = document.getElementById('panel');
+const revisarBarra = () => barra && barra.classList.toggle('solida', scrollY > 24 || panel.classList.contains('abierto'));
+addEventListener('scroll', revisarBarra, { passive: true }); revisarBarra();
+
 /* ===== Menú en celular ===== */
-const btnMenu = document.getElementById('btn-menu'), panel = document.getElementById('panel');
 if (btnMenu) btnMenu.addEventListener('click', () => {
   const abierto = panel.classList.toggle('abierto');
   btnMenu.setAttribute('aria-expanded', abierto);
   document.body.style.overflow = abierto ? 'hidden' : '';
+  revisarBarra();
 });
+
+/* ===== Aparecer al bajar ===== */
+const revelar = document.querySelectorAll('.revelar');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  revelar.forEach(el => io.observe(el));
+} else revelar.forEach(el => el.classList.add('visible'));
 
 /* ===== Clics que llevan al video de la landing ===== */
 document.querySelectorAll('a[href^="' + LANDING + '"]').forEach(a => a.addEventListener('click', () => propio('IrAlVideo', { desde: location.pathname })));
@@ -189,4 +201,20 @@ if (todos) {
   q.addEventListener('input', pintar);
   pintar();
 }
+/* ===== Carriles con flechas y barra de avance ===== */
+document.querySelectorAll('[data-carril]').forEach(ctrl => {
+  const c = document.getElementById(ctrl.dataset.carril); if (!c) return;
+  const b = ctrl.querySelector('.progreso b');
+  const pintar = () => {
+    const max = c.scrollWidth - c.clientWidth;
+    const vista = c.clientWidth / c.scrollWidth;
+    b.style.width = Math.max(12, vista * 100) + '%';
+    b.style.transform = 'translateX(' + (max > 0 ? (c.scrollLeft / max) * (1 / Math.max(vista, .12) - 1) * 100 : 0) + '%)';
+  };
+  ctrl.querySelectorAll('button[data-dir]').forEach(btn => btn.addEventListener('click', () => {
+    const paso = (c.firstElementChild ? c.firstElementChild.getBoundingClientRect().width + 14 : 300) * (innerWidth > 760 ? 2 : 1);
+    c.scrollBy({ left: paso * +btn.dataset.dir, behavior: 'smooth' });
+  }));
+  c.addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar();
+});
 })();

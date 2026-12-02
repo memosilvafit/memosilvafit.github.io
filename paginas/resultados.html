@@ -8,7 +8,7 @@ prioridad: 0.9
 <section class="hero pagina">
   <div class="wrap">
     <span class="eyebrow">Resultados</span>
-    <h1 style="max-width:900px">Atletas que <span class="acento">se desatoraron</span></h1>
+    <h1 style="max-width:900px">Atletas que <span class="degradado">se desatoraron</span></h1>
     <p class="lead">Ninguno es atleta profesional. Tienen trabajo, familia y poco tiempo. Esto es lo que lograron con un plan hecho para ellos.</p>
   </div>
 </section>
@@ -18,7 +18,7 @@ prioridad: 0.9
     <div class="cabeza">
       <div>
         <span class="eyebrow">En sus palabras</span>
-        <h2>Un minuto <span class="acento">con cada uno</span></h2>
+        <h2>Un minuto <span class="degradado">con cada uno</span></h2>
       </div>
       <p class="lead">Toca un video y súbele al volumen.</p>
     </div>
@@ -31,11 +31,18 @@ prioridad: 0.9
     <div class="cabeza">
       <div>
         <span class="eyebrow">Historias</span>
-        <h2>Los números <span class="acento">de cada uno</span></h2>
+        <h2>Los números <span class="degradado">de cada uno</span></h2>
       </div>
       <p class="lead">Toca una historia para verla completa.</p>
     </div>
     <div class="carril" id="historias"></div>
+    <div class="control" data-carril="historias">
+      <div class="progreso"><b></b></div>
+      <div class="flechas">
+        <button type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -44,7 +51,7 @@ prioridad: 0.9
     <div class="cabeza">
       <div>
         <span class="eyebrow">Casos</span>
-        <h2>De dónde venían <span class="acento">y a dónde llegaron</span></h2>
+        <h2>De dónde venían <span class="degradado">y a dónde llegaron</span></h2>
       </div>
     </div>
     <div class="casos">
@@ -98,7 +105,7 @@ prioridad: 0.9
 <section class="sep cierre">
   <div class="wrap">
     <span class="eyebrow">Tu turno</span>
-    <h2 style="margin-top:12px">¿Quieres un resultado <span class="acento">así?</span></h2>
+    <h2 style="margin-top:12px">¿Quieres un resultado <span class="degradado">así?</span></h2>
     <p class="lead">Empieza por el video: 10 minutos para que sepas cómo trabajo y si es para ti.</p>
     <div class="botones"><a class="btn" href="{{LANDING}}">Ver el video</a></div>
   </div>
