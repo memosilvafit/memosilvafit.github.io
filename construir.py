@@ -161,7 +161,7 @@ def posts():
         if not nombre.endswith(('.md', '.html')) or nombre.startswith('_'): continue
         texto = open(os.path.join(carpeta, nombre), encoding='utf-8').read()
         datos, cuerpo = encabezado(texto, 'md')
-        if datos.get('borrador', '').lower() in ('si', 'sí', 'true'): continue
+        if datos.get('borrador', '').lower() in ('si', 'sí', 'true') and '--borradores' not in sys.argv: continue
         slug = nombre.rsplit('.', 1)[0]
         cuerpo = markdown(cuerpo) if nombre.endswith('.md') else cuerpo
         palabras = len(re.sub(r'<[^>]+>', ' ', cuerpo).split())

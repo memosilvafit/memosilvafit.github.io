@@ -21,7 +21,7 @@ Genera `docs/`, que es lo que publica GitHub Pages. Baja el feed del podcast cad
   imagen: /assets/blog/mi-post/portada.jpg
   ---
   ```
-  Con `borrador: si` no se publica.
+  Con `borrador: si` no se publica. Para verlo en la vista previa: `python3 construir.py --borradores` (luego vuelve a construir sin la opción antes de hacer commit).
 - `assets/`: estilos, código, fotos y marca. Las entrevistas e historias se cargan desde la landing.
 - `construir.py`: arriba están los episodios destacados del podcast (`DESTACADOS`) y las redirecciones del WordPress viejo (`REDIRECCIONES`).
 
