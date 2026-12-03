@@ -1,0 +1,129 @@
+{
+ "inicio": "Álvaro eres el director de Hyrox",
+ "anuncios": [],
+ "fin": "A vosotros No muchísimas gracias",
+ "turnos": [
+  [
+   "Álvaro eres el director de Hyrox",
+   "Pregunta"
+  ],
+  [
+   "Pues mira Hyrox es un evento",
+   "Álvaro"
+  ],
+  [
+   "Álvaro esta es la segunda edición",
+   "Pregunta"
+  ],
+  [
+   "Bueno pues desde la segunda edición",
+   "Álvaro"
+  ],
+  [
+   "Esta va a ser un poquito diferente",
+   "Pregunta"
+  ],
+  [
+   "Yo opino que no hay todavía un baremo",
+   "Álvaro"
+  ],
+  [
+   "Buenísimo Carajo maratonistas",
+   "Pregunta"
+  ],
+  [
+   "Podemos podemos podemos hablar",
+   "Álvaro"
+  ],
+  [
+   "por ahí seguro ya no es ningún spoiler",
+   "Pregunta"
+  ],
+  [
+   "Claro Guadalajara ya está abierto",
+   "Álvaro"
+  ],
+  [
+   "Son las que siguen después",
+   "Pregunta"
+  ],
+  [
+   "Hombre por",
+   "Álvaro"
+  ],
+  [
+   "Claro Y para los maratonistas",
+   "Pregunta"
+  ],
+  [
+   "Lo pueden terminar seguro",
+   "Álvaro"
+  ],
+  [
+   "Yo tengo una última pregunta",
+   "Pregunta"
+  ],
+  [
+   "El objetivo es un poco convertirse",
+   "Álvaro"
+  ],
+  [
+   "Si lo quiere hacer en su vida comenten",
+   "NOTA:Aquí hablan de las fechas de Guadalajara y Monterrey 2025 y de un plan de entrenamiento de regalo para quien comentara la publicación."
+  ],
+  [
+   "Claro este y por último",
+   "Pregunta"
+  ],
+  [
+   "Además el lo que tú dices",
+   "Álvaro"
+  ],
+  [
+   "Sí totalmente y creo que pues nada",
+   "Pregunta"
+  ],
+  [
+   "A vosotros",
+   "Álvaro"
+  ]
+ ],
+ "correcciones": [
+  [
+   "Ronchevick",
+   "Rončević"
+  ],
+  [
+   "Toby Lathbine",
+   "Tobias Lautwein"
+  ],
+  [
+   "el skier y el rover",
+   "el SkiErg y el remo"
+  ],
+  [
+   "subieron a la Valleja, el perregistro",
+   "subieron al prerregistro"
+  ],
+  [
+   "\\bcrossfit\\b",
+   "CrossFit"
+  ],
+  [
+   "Por pura fision",
+   "Por pura física"
+  ],
+  [
+   "equipos de Jairo",
+   "equipos de Hyrox"
+  ],
+  [
+   "42,2\\?",
+   "42.2?"
+  ],
+  [
+   "coger un poquito",
+   "coger un poquito"
+  ]
+ ]
+}

@@ -334,15 +334,16 @@ def main():
             o = por_num.get(int(m.group(1)))
             if not o: return m.group(0)
             return ('href="%s"' % o['pagina']) if o.get('pagina') else ('href="%s" target="_blank" rel="noopener"' % esc(o['liga']))
-        p['cuerpo'] = re.sub(r'href="#ep-(\d+)"', liga_ep, p['cuerpo'])
+        p['cuerpo'] = re.sub(r'href="#ep-(\d+)"(?: target="_blank" rel="noopener")?', liga_ep, p['cuerpo'])
         titulo = d.get('titulo', e['titulo'])
         invitado = d.get('invitado', '')
         plataformas = ''.join('<a class="btn chico sec" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), t)
-                              for u, t in ((d.get('spotify') or e['liga'], 'Spotify'), (APPLE, 'Apple Podcasts'), (d.get('youtube') or YOUTUBE, 'YouTube')))
-        reproductor = ('<div class="audio-ep" data-ep="%d" data-dur="%d" data-pre="%s"><audio preload="none" src="%s"></audio>'
+                              for u, t in ((d.get('spotify') or e['liga'], 'Spotify'), (APPLE, 'Apple Podcasts'),
+                                                       (d.get('youtube') or YOUTUBE, d.get('youtube_texto') or ('Ver en YouTube' if d.get('youtube') else 'YouTube'))))
+        reproductor = ('<div class="audio-ep" data-ep="%d" data-dur="%d" data-mp3="%s" data-anuncios="%s"><audio preload="none" src="%s"></audio>'
                        '<button class="btn chico play" type="button" aria-label="Escuchar el episodio">Escuchar aquí</button>'
                        '<div class="barra" aria-hidden="true"><span></span></div><span class="tiempo">0:00 / %s</span></div>') % (
-            e['num'], e['seg'], esc(d.get('anuncios_inicio', '')), esc(e['audio']), esc(e['dur']))
+            e['num'], e['seg'], esc(d.get('duracion_mp3', '')), esc(d.get('anuncios_mp3', '')), esc(e['audio']), esc(e['dur']))
         trans = ('<details class="transcripcion"><summary>Transcripción completa</summary>'
                  '<p class="aviso-trans">Sacada automáticamente del audio, con muletillas recortadas: puede tener algún error. '
                  'Toca un minuto para escuchar desde ahí.</p><div class="trans-cuerpo">%s</div></details>' % p['transcripcion']) if p['transcripcion'] else ''

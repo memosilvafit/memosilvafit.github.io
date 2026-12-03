@@ -232,12 +232,20 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
   const r = document.querySelector('.audio-ep'); if (!r) return;
   const a = r.querySelector('audio'), btn = r.querySelector('.play'), barraA = r.querySelector('.barra'), lleno = barraA.querySelector('span'), t = r.querySelector('.tiempo');
   const totalTxt = t.textContent.split('/ ')[1] || '';
-  // El archivo puede traer anuncios al inicio que agrega la plataforma: los minutos de la página
-  // cuentan desde que empieza la plática, así que se recorre lo que dure de más el archivo.
-  // data-pre: segundos de anuncios al inicio que se midieron al transcribir. Si no hay dato, se supone la mitad
-  // de lo que sobra (la plataforma suele poner anuncios al inicio y al final).
-  const original = +r.dataset.dur || 0, pre = r.dataset.pre === '' || r.dataset.pre === undefined ? null : +r.dataset.pre;
-  const inicio = () => { const extra = original && a.duration ? Math.max(0, a.duration - original) : 0; return pre === null ? extra / 2 : Math.min(extra, pre); };
+  // Los minutos de la página son los del episodio original. El mp3 que entrega la plataforma a veces trae
+  // anuncios (al inicio, a media plática y al final) y a veces no. data-anuncios son los tramos medidos al
+  // transcribir ("ini-fin, ini-fin" en segundos del mp3) y data-mp3 lo que duraba ese mp3.
+  const original = +r.dataset.dur || 0, mp3 = +r.dataset.mp3 || 0;
+  const tramos = (r.dataset.anuncios || '').split(',').map(x => x.trim().split('-').map(Number)).filter(x => x.length === 2 && !isNaN(x[0]) && x[1] > x[0]);
+  const modo = () => {
+    if (!a.duration || !original) return 'igual';
+    if (Math.abs(a.duration - original) < 20) return 'igual';                  // sin anuncios
+    if (mp3 && tramos.length && Math.abs(a.duration - mp3) < 20) return 'tramos'; // los mismos anuncios que se midieron
+    return 'inicio';                                                            // otros anuncios: se estima el del inicio
+  };
+  const inicioEstimado = () => { const extra = Math.max(0, a.duration - original); return tramos.length && tramos[0][0] < 1 ? Math.min(extra, tramos[0][1]) : extra / 2; };
+  const aArchivo = s => { const m = modo(); if (m === 'igual') return s; if (m === 'inicio') return s + inicioEstimado(); let x = s; for (const [i, f] of tramos) { if (i <= x) x += f - i; else break; } return x; };
+  const aOriginal = x => { const m = modo(); if (m === 'igual') return x; if (m === 'inicio') return x - inicioEstimado(); let s = x; for (const [i, f] of tramos) { if (i < x) s -= Math.min(x, f) - i; } return s; };
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   let avisado = false;
   const conDatos = fn => { if (a.readyState >= 1) fn(); else { a.addEventListener('loadedmetadata', fn, { once: true }); a.preload = 'metadata'; a.load(); } };
@@ -248,17 +256,17 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
   });
   a.addEventListener('pause', () => { btn.textContent = 'Seguir'; });
   a.addEventListener('timeupdate', () => {
-    const ini = inicio(), dur = a.duration ? a.duration - ini : 0, ahora = a.currentTime - ini;
-    if (dur) lleno.style.width = Math.max(0, ahora / dur * 100) + '%';
-    t.textContent = fmt(ahora) + ' / ' + (dur ? fmt(dur) : totalTxt);
+    const ahora = aOriginal(a.currentTime), dur = original || a.duration;
+    if (dur) lleno.style.width = Math.min(100, Math.max(0, ahora / dur * 100)) + '%';
+    t.textContent = fmt(ahora) + ' / ' + (original ? fmt(original) : totalTxt);
   });
   barraA.addEventListener('click', e => {
     const caja = barraA.getBoundingClientRect(), f = (e.clientX - caja.left) / caja.width;
-    conDatos(() => { const ini = inicio(); a.currentTime = ini + f * (a.duration - ini); a.play(); });
+    conDatos(() => { a.currentTime = aArchivo(f * (original || a.duration)); a.play(); });
   });
   document.addEventListener('click', e => {
     const m = e.target.closest('.minuto'); if (!m) return;
-    conDatos(() => { a.currentTime = inicio() + (+m.dataset.t); a.play(); });
+    conDatos(() => { a.currentTime = aArchivo(+m.dataset.t); a.play(); });
   });
 })();
 })();
