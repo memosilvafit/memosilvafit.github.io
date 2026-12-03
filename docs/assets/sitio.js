@@ -227,4 +227,38 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
   }));
   c.addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar();
 });
+/* ===== Páginas de episodios: reproductor y minutos ===== */
+(function(){
+  const r = document.querySelector('.audio-ep'); if (!r) return;
+  const a = r.querySelector('audio'), btn = r.querySelector('.play'), barraA = r.querySelector('.barra'), lleno = barraA.querySelector('span'), t = r.querySelector('.tiempo');
+  const totalTxt = t.textContent.split('/ ')[1] || '';
+  // El archivo puede traer anuncios al inicio que agrega la plataforma: los minutos de la página
+  // cuentan desde que empieza la plática, así que se recorre lo que dure de más el archivo.
+  // data-pre: segundos de anuncios al inicio que se midieron al transcribir. Si no hay dato, se supone la mitad
+  // de lo que sobra (la plataforma suele poner anuncios al inicio y al final).
+  const original = +r.dataset.dur || 0, pre = r.dataset.pre === '' || r.dataset.pre === undefined ? null : +r.dataset.pre;
+  const inicio = () => { const extra = original && a.duration ? Math.max(0, a.duration - original) : 0; return pre === null ? extra / 2 : Math.min(extra, pre); };
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
+  let avisado = false;
+  const conDatos = fn => { if (a.readyState >= 1) fn(); else { a.addEventListener('loadedmetadata', fn, { once: true }); a.preload = 'metadata'; a.load(); } };
+  btn.addEventListener('click', () => a.paused ? a.play() : a.pause());
+  a.addEventListener('play', () => {
+    btn.textContent = 'Pausa'; r.classList.add('sonando');
+    if (!avisado) { avisado = true; rastrear('ViewContent', { content_name: 'Podcast ' + r.dataset.ep }); }
+  });
+  a.addEventListener('pause', () => { btn.textContent = 'Seguir'; });
+  a.addEventListener('timeupdate', () => {
+    const ini = inicio(), dur = a.duration ? a.duration - ini : 0, ahora = a.currentTime - ini;
+    if (dur) lleno.style.width = Math.max(0, ahora / dur * 100) + '%';
+    t.textContent = fmt(ahora) + ' / ' + (dur ? fmt(dur) : totalTxt);
+  });
+  barraA.addEventListener('click', e => {
+    const caja = barraA.getBoundingClientRect(), f = (e.clientX - caja.left) / caja.width;
+    conDatos(() => { const ini = inicio(); a.currentTime = ini + f * (a.duration - ini); a.play(); });
+  });
+  document.addEventListener('click', e => {
+    const m = e.target.closest('.minuto'); if (!m) return;
+    conDatos(() => { a.currentTime = inicio() + (+m.dataset.t); a.play(); });
+  });
+})();
 })();

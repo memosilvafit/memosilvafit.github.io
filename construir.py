@@ -132,8 +132,12 @@ def episodios():
             h, mi, _ = map(int, dur.split(':')); dur = ('%d h %02d min' % (h, mi)) if h else ('%d min' % mi)
         elif dur.isdigit():
             s = int(dur); dur = ('%d h %02d min' % (s // 3600, s % 3600 // 60)) if s >= 3600 else '%d min' % (s // 60)
+        enc = it.find('enclosure')
         ep = {'num': num, 'titulo': limpio, 'completo': titulo, 'liga': it.findtext('link') or SPOTIFY,
-              'fecha': parsedate_to_datetime(it.findtext('pubDate')).date(), 'dur': dur, 'extra': titulo.startswith('EXTRA')}
+              'fecha': parsedate_to_datetime(it.findtext('pubDate')).date(), 'dur': dur, 'extra': titulo.startswith('EXTRA'),
+              'audio': enc.get('url') if enc is not None else '', 'dur_iso': iso_duracion(it.findtext('itunes:duration', namespaces=ns) or ''),
+              'seg': segundos(it.findtext('itunes:duration', namespaces=ns) or ''),
+              'pagina': None}
         # Hay episodios en dos idiomas con el mismo número: nos quedamos con el de español
         if num is not None and num in vistos:
             otro = vistos[num]
@@ -146,12 +150,52 @@ def episodios():
     imagen = canal.find('itunes:image', ns)
     return lista, descripcion, (imagen.get('href') if imagen is not None else '')
 
+def segundos(d):
+    """'01:18:08' o '4688' -> 4688."""
+    d = d.strip(); s = 0
+    if re.match(r'^\d+(:\d+){1,2}$', d):
+        for p in d.split(':'): s = s * 60 + int(p)
+    elif d.isdigit(): s = int(d)
+    return s
+
+def iso_duracion(d):
+    """'01:18:08' -> 'PT1H18M8S' (para los datos estructurados)."""
+    s = segundos(d)
+    return ('PT%dH%dM%dS' % (s // 3600, s % 3600 // 60, s % 60)) if s else ''
+
 def tarjeta_episodio(e, oculto=False):
     n = ('%d' % e['num']) if e['num'] else 'EXTRA'
     busca = sin_acentos(e['completo'])
-    return ('<a class="episodio" href="%s" target="_blank" rel="noopener" data-busca="%s"><span class="n">%s</span>'
+    # Si el episodio ya tiene su página en el sitio, la tarjeta lleva ahí; si no, a Spotify
+    destino = ('href="%s"' % e['pagina']) if e.get('pagina') else ('href="%s" target="_blank" rel="noopener"' % esc(e['liga']))
+    return ('<a class="episodio" %s data-busca="%s"><span class="n">%s</span>'
             '<span class="t">%s</span><span class="m">%s · %s</span></a>') % (
-        esc(e['liga']), esc(busca), n if len(n) < 5 else '+', esc(e['titulo']), fecha_corta(e['fecha']), esc(e['dur']))
+        destino, esc(busca), n if len(n) < 5 else '+', esc(e['titulo']), fecha_corta(e['fecha']), esc(e['dur']))
+
+# ---------- Páginas de episodios ----------
+def paginas_episodios():
+    """podcast/<número>.md: resumen e ideas clave. podcast/<número>.transcripcion.md: la plática completa."""
+    lista = []
+    carpeta = os.path.join(RAIZ, 'podcast')
+    if not os.path.isdir(carpeta): return lista
+    for nombre in sorted(os.listdir(carpeta)):
+        if not re.match(r'^\d+\.md$', nombre): continue
+        datos, cuerpo = encabezado(open(os.path.join(carpeta, nombre), encoding='utf-8').read(), 'md')
+        if datos.get('borrador', '').lower() in ('si', 'sí', 'true') and '--borradores' not in sys.argv: continue
+        num = int(nombre[:-3])
+        trans = os.path.join(carpeta, '%d.transcripcion.md' % num)
+        lista.append({'num': num, 'slug': '%d-%s' % (num, datos.get('slug', 'episodio')), 'datos': datos,
+                      'cuerpo': con_minutos(markdown(cuerpo)),
+                      'transcripcion': con_minutos(markdown(open(trans, encoding='utf-8').read())) if os.path.exists(trans) else ''})
+    return lista
+
+def con_minutos(h):
+    """[12:34] o [1:02:03] -> botón que adelanta el audio a ese minuto."""
+    def boton(m):
+        partes = [int(x) for x in m.group(1).split(':')]; s = 0
+        for p in partes: s = s * 60 + p
+        return '<button class="minuto" type="button" data-t="%d">%s</button>' % (s, m.group(1))
+    return re.sub(r'\[(\d{1,2}:\d{2}(?::\d{2})?)\]', boton, h)
 
 # ---------- Blog ----------
 def posts():
@@ -211,6 +255,8 @@ def main():
     lista_posts = posts()
     ultimo = next((e['num'] for e in eps if e['num']), len(eps))
     por_num = {e['num']: e for e in eps if e['num']}
+    lista_eps = [p for p in paginas_episodios() if p['num'] in por_num]
+    for p in lista_eps: por_num[p['num']]['pagina'] = '/podcast/%s/' % p['slug']
 
     # Bloques que las páginas pueden usar
     hoy = date.today()
@@ -280,6 +326,51 @@ def main():
                               imagen=p['imagen'], tipo='article', jsonld=jsonld, og_titulo=p['titulo']))
         mapa.append((ruta, '0.6'))
 
+    # Episodios del podcast con página propia
+    for p in lista_eps:
+        e, d, ruta = por_num[p['num']], p['datos'], '/podcast/%s/' % p['slug']
+        # [texto](#ep-81) lleva a la página de ese episodio si ya existe; si no, a Spotify
+        def liga_ep(m):
+            o = por_num.get(int(m.group(1)))
+            if not o: return m.group(0)
+            return ('href="%s"' % o['pagina']) if o.get('pagina') else ('href="%s" target="_blank" rel="noopener"' % esc(o['liga']))
+        p['cuerpo'] = re.sub(r'href="#ep-(\d+)"', liga_ep, p['cuerpo'])
+        titulo = d.get('titulo', e['titulo'])
+        invitado = d.get('invitado', '')
+        plataformas = ''.join('<a class="btn chico sec" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), t)
+                              for u, t in ((d.get('spotify') or e['liga'], 'Spotify'), (APPLE, 'Apple Podcasts'), (d.get('youtube') or YOUTUBE, 'YouTube')))
+        reproductor = ('<div class="audio-ep" data-ep="%d" data-dur="%d" data-pre="%s"><audio preload="none" src="%s"></audio>'
+                       '<button class="btn chico play" type="button" aria-label="Escuchar el episodio">Escuchar aquí</button>'
+                       '<div class="barra" aria-hidden="true"><span></span></div><span class="tiempo">0:00 / %s</span></div>') % (
+            e['num'], e['seg'], esc(d.get('anuncios_inicio', '')), esc(e['audio']), esc(e['dur']))
+        trans = ('<details class="transcripcion"><summary>Transcripción completa</summary>'
+                 '<p class="aviso-trans">Sacada automáticamente del audio, con muletillas recortadas: puede tener algún error. '
+                 'Toca un minuto para escuchar desde ahí.</p><div class="trans-cuerpo">%s</div></details>' % p['transcripcion']) if p['transcripcion'] else ''
+        cuerpo = ('<article class="articulo episodio-pag"><div class="wrap angosto">'
+                  '<div class="pod"><span class="meta">Podcast · Episodio %d · %s · %s</span><h1>%s</h1><p class="lead">%s</p>%s'
+                  '<div class="plataformas">%s</div>'
+                  '<div class="contenido" style="margin-top:36px">%s</div>%s</div>'
+                  '<aside class="llamado"><span class="eyebrow">Coaching 1-1</span><h2>¿Quieres un plan <span class="degradado">hecho para ti?</span></h2>'
+                  '<p>Entreno en línea a corredores y atletas de Hyrox: carrera, fuerza y nutrición en un solo plan, revisado cada semana. En este video te explico cómo trabajo.</p>'
+                  '<div><a class="btn" href="%s">Ver el video</a></div></aside>'
+                  '</div></article>') % (e['num'], fecha_larga(e['fecha']), esc(e['dur']), esc(titulo), esc(d.get('descripcion', '')),
+                                         reproductor, plataformas, p['cuerpo'], trans, LANDING)
+        relacionados = [int(x) for x in re.findall(r'\d+', d.get('relacionados', ''))] or DESTACADOS
+        otros = [por_num[n] for n in relacionados if n in por_num and n != p['num']][:4]
+        cuerpo += ('<section class="sep pod"><div class="wrap"><div class="cabeza"><div><span class="eyebrow">Sigue escuchando</span>'
+                   '<h2>Más episodios</h2></div></div><div class="episodios">%s</div>'
+                   '<div class="centro"><a class="mas-link" href="/podcast/">Ver todos los episodios</a></div></div></section>') % ''.join(tarjeta_episodio(o) for o in otros)
+        jsonld = {'@context': 'https://schema.org', '@type': 'PodcastEpisode', 'name': titulo, 'description': d.get('descripcion', ''),
+                  'url': DOMINIO + ruta, 'episodeNumber': e['num'], 'datePublished': e['fecha'].isoformat(), 'inLanguage': 'es-MX',
+                  'timeRequired': e['dur_iso'], 'author': PERSONA,
+                  'partOfSeries': {'@type': 'PodcastSeries', 'name': 'Más Allá del Fitness', 'url': DOMINIO + '/podcast/', 'webFeed': FEED_PODCAST},
+                  'associatedMedia': {'@type': 'MediaObject', 'contentUrl': e['audio'], 'encodingFormat': 'audio/mpeg', 'duration': e['dur_iso']}}
+        if invitado:
+            jsonld['actor'] = {'@type': 'Person', 'name': invitado, **({'jobTitle': d['invitado_rol']} if d.get('invitado_rol') else {})}
+        escribir(ruta, pagina(cuerpo, d.get('titulo_seo', titulo) + ' · Más Allá del Fitness', d.get('descripcion', ''), ruta, activo='podcast',
+                              imagen=d.get('imagen', '/assets/podcast.jpg'), tipo='article', jsonld=jsonld, og_titulo=titulo))
+        mapa.append((ruta, '0.6'))
+
     # Redirecciones de las direcciones viejas
     for vieja, nueva in REDIRECCIONES.items():
         destino = nueva if nueva.startswith('http') else DOMINIO + nueva
@@ -311,8 +402,9 @@ def main():
     if os.path.exists(os.path.join(SALIDA, '404', 'index.html')):
         shutil.move(os.path.join(SALIDA, '404', 'index.html'), os.path.join(SALIDA, '404.html')); os.rmdir(os.path.join(SALIDA, '404'))
 
-    print('Listo: %d páginas, %d posts, %d episodios (último #%s), %d redirecciones → docs/' % (
-        len([m for m in mapa if not m[0].startswith('/blog/') or m[0] == '/blog/']), len(lista_posts), len(eps), ultimo, len(REDIRECCIONES)))
+    print('Listo: %d páginas, %d posts, %d episodios (último #%s), %d con página propia, %d redirecciones → docs/' % (
+        len([m for m in mapa if not m[0].startswith(('/blog/', '/podcast/')) or m[0] in ('/blog/', '/podcast/')]), len(lista_posts), len(eps), ultimo,
+        len(lista_eps), len(REDIRECCIONES)))
 
 if __name__ == '__main__':
     main()
