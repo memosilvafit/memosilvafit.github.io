@@ -27,6 +27,16 @@ if ('IntersectionObserver' in window) {
   revelar.forEach(el => io.observe(el));
 } else revelar.forEach(el => el.classList.add('visible'));
 
+/* ===== Abrir un testimonio cuando la liga apunta a él ===== */
+function abrirTestimonio(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  const d = el && el.querySelector('details.completo');
+  if (d) { d.open = true; el.classList.add('visible'); }
+}
+abrirTestimonio();
+window.addEventListener('hashchange', abrirTestimonio);
+
 /* ===== Clics que llevan al video de la landing ===== */
 document.querySelectorAll('a[href^="' + LANDING + '"]').forEach(a => a.addEventListener('click', () => propio('IrAlVideo', { desde: location.pathname })));
 document.querySelectorAll('a[href^="https://ig.me/"],a[href*="instagram.com/memosilva.fit"]').forEach(a => a.addEventListener('click', () => rastrear('Contact', { content_name: 'Instagram sitio' })));
