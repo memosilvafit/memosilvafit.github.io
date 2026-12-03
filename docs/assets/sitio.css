@@ -392,7 +392,7 @@ footer .base a{font-size:12px}
 .reproductor video{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;background:#000}
 .reproductor .encabezado,.visor .encabezado{position:absolute;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;z-index:3;color:#fff}
 .reproductor .encabezado{top:calc(14px + env(safe-area-inset-top))}
-.cerrar{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer;margin-right:-8px}
+button.cerrar{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer;margin-right:-8px}
 .reproductor .abajo,.visor .abajo{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}
 .reproductor .abajo .btn,.visor .abajo .btn{padding:15px 22px;font-size:13px}
 .visor{position:fixed;inset:0;z-index:100;background:#000;display:none;touch-action:none}
