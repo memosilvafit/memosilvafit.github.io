@@ -27,7 +27,7 @@ Algunos ejemplos:
 - Hyrox y maratón
 - Hyrox e Ironman
 
-El primero lo viví yo. En 2023 hice más de 500 kg de total en powerlifting y, menos de 24 horas después, corrí el Maratón de la Ciudad de México. Ese reto me hizo enamorarme de esta metodología, y en 2025 tomé varios meses de asesoría con Alex Viada. Hoy soy parte de su equipo en Complete Human Performance. La preparación completa, con mis errores, la cuento en el [episodio 44 del podcast](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/44--Entrenamiento-Hbrido-Maratn-y-Powerlifting---Proyecto-1122-e35qsic).
+El primero lo viví yo. En 2023 hice más de 500 kg de total en powerlifting y, menos de 24 horas después, corrí el Maratón de la Ciudad de México. Ese reto me hizo enamorarme de esta metodología, y en 2025 tomé varios meses de asesoría con Alex Viada. Hoy soy parte de su equipo en Complete Human Performance. La preparación completa, con mis errores, la cuento en el [episodio 44 del podcast](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/44--Entrenamiento-Hbrido-Maratn-y-Powerlifting---Proyecto-1122-e35qsic), y el reto lo puedes ver en el [vlog de YouTube](https://www.youtube.com/watch?v=SECRoxH9MR4).
 
 ## Concurrente no es lo mismo que híbrido
 
