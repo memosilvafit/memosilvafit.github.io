@@ -241,11 +241,25 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
     if (!a.duration || !original) return 'igual';
     if (Math.abs(a.duration - original) < 20) return 'igual';                  // sin anuncios
     if (mp3 && tramos.length && Math.abs(a.duration - mp3) < 20) return 'tramos'; // los mismos anuncios que se midieron
-    return 'inicio';                                                            // otros anuncios: se estima el del inicio
+    return 'escala';                                                            // otros anuncios: se estiman
   };
-  const inicioEstimado = () => { const extra = Math.max(0, a.duration - original); return tramos.length && tramos[0][0] < 1 ? Math.min(extra, tramos[0][1]) : extra / 2; };
-  const aArchivo = s => { const m = modo(); if (m === 'igual') return s; if (m === 'inicio') return s + inicioEstimado(); let x = s; for (const [i, f] of tramos) { if (i <= x) x += f - i; else break; } return x; };
-  const aOriginal = x => { const m = modo(); if (m === 'igual') return x; if (m === 'inicio') return x - inicioEstimado(); let s = x; for (const [i, f] of tramos) { if (i < x) s -= Math.min(x, f) - i; } return s; };
+  // Con otros anuncios, los espacios están en los mismos minutos del episodio, pero duran otra cosa: se reparte lo
+  // que sobra en proporción a lo que duraba cada espacio medido. Sin tramos medidos, se supone la mitad al inicio.
+  const totalAnuncios = tramos.reduce((t, [i, f]) => t + f - i, 0);
+  let previo = 0;
+  const huecos = tramos.map(([i, f]) => { const h = [i - previo, f - i]; previo += f - i; return h; }); // [minuto original, duración]
+  const extra = () => Math.max(0, a.duration - original);
+  const factor = () => Math.min(1, extra() / totalAnuncios);
+  const aArchivo = s => {
+    const m = modo(); if (m === 'igual') return s;
+    if (m === 'escala') { if (!totalAnuncios) return s + extra() / 2; const k = factor(); let x = s; for (const [o, d] of huecos) { if (o <= s) x += d * k; else break; } return x; }
+    let x = s; for (const [i, f] of tramos) { if (i <= x) x += f - i; else break; } return x;
+  };
+  const aOriginal = x => {
+    const m = modo(); if (m === 'igual') return x;
+    if (m === 'escala') { if (!totalAnuncios) return x - extra() / 2; const k = factor(); let s = x, corrido = 0; for (const [o, d] of huecos) { const p = o + corrido; if (x <= p) break; s -= Math.min(x - p, d * k); corrido += d * k; } return s; }
+    let s = x; for (const [i, f] of tramos) { if (i < x) s -= Math.min(x, f) - i; } return s;
+  };
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   let avisado = false;
   const conDatos = fn => { if (a.readyState >= 1) fn(); else { a.addEventListener('loadedmetadata', fn, { once: true }); a.preload = 'metadata'; a.load(); } };
