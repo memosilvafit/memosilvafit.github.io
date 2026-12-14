@@ -303,9 +303,17 @@ def main():
                               activo=datos.get('menu', ''), imagen=datos.get('imagen', ''), jsonld=jsonld, og_titulo=datos.get('og_titulo')))
         if ruta.endswith('/'): mapa.append((ruta, datos.get('prioridad', '0.7')))
 
+    # [texto](#ep-81) en posts y episodios lleva a la página de ese episodio si ya existe; si no, a Spotify
+    def liga_ep(m):
+        o = por_num.get(int(m.group(1)))
+        if not o: return m.group(0)
+        return ('href="%s"' % o['pagina']) if o.get('pagina') else ('href="%s" target="_blank" rel="noopener"' % esc(o['liga']))
+    con_ligas_ep = lambda h: re.sub(r'href="#ep-(\d+)"(?: target="_blank" rel="noopener")?', liga_ep, h)
+
     # Posts
     for p in lista_posts:
         ruta = '/blog/%s/' % p['slug']
+        p['cuerpo'] = con_ligas_ep(p['cuerpo'])
         otros = [o for o in lista_posts if o['slug'] != p['slug']][:2]
         portada = ('<div class="portada-post"><img src="%s" alt="" width="1400"></div>' % esc(p['imagen'])) if p['imagen'] and p['imagen'] not in p['cuerpo'][:400] else ''
         cuerpo = ('<article class="articulo"><div class="wrap angosto">'
@@ -329,12 +337,7 @@ def main():
     # Episodios del podcast con página propia
     for p in lista_eps:
         e, d, ruta = por_num[p['num']], p['datos'], '/podcast/%s/' % p['slug']
-        # [texto](#ep-81) lleva a la página de ese episodio si ya existe; si no, a Spotify
-        def liga_ep(m):
-            o = por_num.get(int(m.group(1)))
-            if not o: return m.group(0)
-            return ('href="%s"' % o['pagina']) if o.get('pagina') else ('href="%s" target="_blank" rel="noopener"' % esc(o['liga']))
-        p['cuerpo'] = re.sub(r'href="#ep-(\d+)"(?: target="_blank" rel="noopener")?', liga_ep, p['cuerpo'])
+        p['cuerpo'] = con_ligas_ep(p['cuerpo'])
         titulo = d.get('titulo', e['titulo'])
         invitado = d.get('invitado', '')
         plataformas = ''.join('<a class="btn chico sec" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), t)

@@ -27,7 +27,7 @@ Algunos ejemplos:
 - Hyrox y maratón
 - Hyrox e Ironman
 
-El primero lo viví yo. En 2023 hice más de 500 kg de total en powerlifting y, menos de 24 horas después, corrí el Maratón de la Ciudad de México. Ese reto me hizo enamorarme de esta metodología, y en 2025 tomé varios meses de asesoría con Alex Viada. Hoy soy parte de su equipo en Complete Human Performance. La preparación completa, con mis errores, la cuento en el [episodio 44 del podcast](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/44--Entrenamiento-Hbrido-Maratn-y-Powerlifting---Proyecto-1122-e35qsic), y el reto lo puedes ver en el [vlog de YouTube](https://www.youtube.com/watch?v=SECRoxH9MR4).
+El primero lo viví yo. En 2023 hice más de 500 kg de total en powerlifting y, menos de 24 horas después, corrí el Maratón de la Ciudad de México. Ese reto me hizo enamorarme de esta metodología, y en 2025 tomé varios meses de asesoría con Alex Viada. Hoy soy parte de su equipo en Complete Human Performance. La preparación completa, con mis errores, la cuento en el [episodio 44 del podcast](#ep-44), y el reto lo puedes ver en el [vlog de YouTube](https://www.youtube.com/watch?v=SECRoxH9MR4).
 
 ## Concurrente no es lo mismo que híbrido
 
@@ -51,7 +51,7 @@ Eso no es bueno ni malo. Mejor ni peor atleta. Simplemente es un diferenciador c
 
 Hyrox vino a adueñarse del término y no creo que eso vaya a cambiar. En los siguientes años van a seguir saliendo competencias que se nombrarán como Fitness Racing o Hybrid Racing. Yo mismo digo que compito en carreras de fitness híbrido.
 
-¿Qué tanto vale la pena pelearse por qué es híbrido o no? Desde mi punto de vista, no vale la pena. Ya tuve suficientes conversaciones al respecto, y una de ellas terminó en un [debate en el podcast con Miguel Pontón](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/108--Miguel-Ponton--Debate-Qu-es-el-Entrenamiento-Hbrido-e3hgj1m).
+¿Qué tanto vale la pena pelearse por qué es híbrido o no? Desde mi punto de vista, no vale la pena. Ya tuve suficientes conversaciones al respecto, y una de ellas terminó en un [debate en el podcast con Miguel Pontón](#ep-108).
 
 Lo que sí vale la pena es entender qué te pide tu objetivo.
 
@@ -73,7 +73,7 @@ La primera: tienes dos coaches, uno de running y uno de fuerza, y a veces tambi�
 
 La segunda: empiezas a correr más, pierdes músculo y pierdes fuerza. Te sientes frágil. Alguien te dijo que correr y levantar pesado no se puede combinar y, después de algunas semanas, te lo crees y te rindes.
 
-A eso se le llama **efecto de interferencia**: lo que haces para una disciplina le estorba a la otra. Existe, pero casi siempre es un problema de planeación, no una razón para escoger solo una. Lo platiqué con [Víctor Martínez](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/16--Entrenamiento-Hbrido-con-Vctor-Martnez-e35qsjf) y en el episodio de [cómo comenzar a correr sin perder músculo](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/87--Cmo-Comenzar-a-Correr-Sin-Perder-tus-Gainz-Msculo-e35qshj).
+A eso se le llama **efecto de interferencia**: lo que haces para una disciplina le estorba a la otra. Existe, pero casi siempre es un problema de planeación, no una razón para escoger solo una. Lo platiqué con [Víctor Martínez](#ep-16) y en el episodio de [cómo comenzar a correr sin perder músculo](#ep-87).
 
 El problema no son tus ganas. El problema es que nadie está viendo tu entrenamiento de forma completa.
 
@@ -92,4 +92,4 @@ Si compites en dos deportes que se estorban entre sí, eres atleta híbrido. Si 
 
 Las dos se benefician de la misma metodología. Y en las dos, lo que más importa es que todo salga de un mismo plan.
 
-Si de verdad te interesa la definición y el origen del término, ve a la fuente y forma tu propia interpretación. Mi [entrevista con Alex Viada](https://podcasters.spotify.com/pod/show/guillermo-si-ro3/episodes/79--Alex-Viada-Espaol--Entrenamiento-hbrido--endurance--fuerza--hipertrofia-y-la-vida-e35qsjg), traducida al español, es un buen lugar para empezar.
+Si de verdad te interesa la definición y el origen del término, ve a la fuente y forma tu propia interpretación. Mi [entrevista con Alex Viada](#ep-79), traducida al español, es un buen lugar para empezar.
