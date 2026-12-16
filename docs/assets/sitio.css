@@ -123,7 +123,11 @@ section{padding:76px 0;position:relative}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#b3c2d1,#8399ae);
   -webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
 /* Certificados en carrusel (Quién soy) */
-.carril.certs{grid-auto-columns:min(84vw,440px);margin-top:28px}
+.carril.certs{grid-auto-columns:min(80vw,440px);gap:18px;margin:32px 0 0;padding:4px 0 6px;scroll-snap-type:none;scroll-behavior:auto}
+.control.solo-flechas{justify-content:flex-end}
+.formacion-texto{margin-top:30px}
+.formacion-texto .etiquetas{margin-top:10px}
+.formacion-texto .etiquetas:first-child{margin-top:0}
 .cert{scroll-snap-align:start;margin:0}
 .cert a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#fff}
 .cert img{display:block;width:100%;height:auto;aspect-ratio:1200/927}
@@ -438,7 +442,7 @@ button.cerrar{width:44px;height:44px;border:0;background:transparent;color:#fff;
   .cifras.cinco .cifra{border-right:1px solid var(--line)}
   .cifras.cinco .cifra:last-child{border-right:0}
   .logos{--k:1}
-  .carril.certs{grid-auto-columns:440px;scroll-padding-inline:0}
+  .carril.certs{grid-auto-columns:460px;gap:22px;margin-top:44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
   .cifra{border-bottom:0!important;border-right:1px solid var(--line)}
   .cifra:last-child{border-right:0}
   .beneficios{grid-template-columns:repeat(3,1fr)}

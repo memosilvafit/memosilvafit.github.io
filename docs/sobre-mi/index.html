@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css?v=202612161407">
+<link rel="stylesheet" href="/assets/sitio.css?v=202612161434">
 <script type="application/ld+json">{"@type": "Person", "@id": "https://memosilva.fit/#memo", "name": "Memo Silva", "alternateName": "Guillermo Silva", "jobTitle": "Coach de atletas híbridos", "url": "https://memosilva.fit/sobre-mi/", "image": "https://memosilva.fit/assets/fotos/memo-hibrido-chaleco.jpg", "sameAs": ["https://www.instagram.com/memosilva.fit/", "https://www.youtube.com/@gsilvarojas", "https://www.tiktok.com/@gsilvarojas", "https://open.spotify.com/show/00pWQM6EIHqTI5yVYDNjdq"], "@context": "https://schema.org"}</script>
 <!-- Píxel de Meta -->
 <script>
@@ -106,29 +106,28 @@ fbq('track','PageView');
   <div class="wrap angosto">
     <span class="eyebrow">Formación</span>
     <h2 style="margin-top:12px">Lo que <span class="degradado">he estudiado</span></h2>
-    <div class="carril certs" id="certificados" data-auto="3500">
-      <figure class="cert"><a href="/assets/certificaciones/chp-hybrid-master-course.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/chp-hybrid-master-course.jpg" alt="Certificado del Hybrid Master Course de Complete Human Performance, con Alex Viada" loading="lazy" width="1200" height="927"></a><figcaption><b>Hybrid Master Course</b>Alex Viada · Complete Human Performance</figcaption></figure>
-      <figure class="cert"><a href="/assets/certificaciones/precision-nutrition-nivel-1.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/precision-nutrition-nivel-1.jpg" alt="Certificado de Precision Nutrition Nivel 1" loading="lazy" width="1200" height="927"></a><figcaption><b>Precision Nutrition Nivel 1</b>Certificación en coaching de nutrición</figcaption></figure>
-      <figure class="cert"><a href="/assets/certificaciones/opex-programming-principles.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/opex-programming-principles.jpg" alt="Certificado de OPEX Programming: Principles" loading="lazy" width="1200" height="927"></a><figcaption><b>OPEX Programming Principles</b>OPEX Fitness</figcaption></figure>
-      <figure class="cert"><a href="/assets/certificaciones/opex-programming-movement.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/opex-programming-movement.jpg" alt="Certificado de OPEX Programming: Movement" loading="lazy" width="1200" height="927"></a><figcaption><b>OPEX Programming Movement</b>OPEX Fitness</figcaption></figure>
-      <figure class="cert"><a href="/assets/certificaciones/birdbox-coach-development.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/birdbox-coach-development.jpg" alt="Certificado del BirdBox Coach Development Course" loading="lazy" width="1200" height="927"></a><figcaption><b>BirdBox Coach Development Course</b>Curso con créditos de CrossFit</figcaption></figure>
-    </div>
-    <div class="control" data-carril="certificados">
-      <div class="progreso"><b></b></div>
+  </div>
+  <!-- A todo lo ancho; avanza solo a data-auto px por segundo y se detiene con el mouse encima -->
+  <div class="carril certs" id="certificados" data-auto="30">
+    <figure class="cert"><a href="/assets/certificaciones/chp-hybrid-master-course.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/chp-hybrid-master-course.jpg" alt="Certificado del Hybrid Master Course de Complete Human Performance, con Alex Viada" loading="lazy" width="1200" height="927"></a><figcaption><b>Hybrid Master Course</b>Alex Viada · Complete Human Performance</figcaption></figure>
+    <figure class="cert"><a href="/assets/certificaciones/menno-henselmans-bayesian-bodybuilding.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/menno-henselmans-bayesian-bodybuilding.jpg" alt="Certificado de Certified Bayesian Personal Trainer de Bayesian Bodybuilding, de Menno Henselmans" loading="lazy" width="1200" height="927"></a><figcaption><b>Certified Bayesian Personal Trainer</b>Menno Henselmans · Bayesian Bodybuilding</figcaption></figure>
+    <figure class="cert"><a href="/assets/certificaciones/precision-nutrition-nivel-1.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/precision-nutrition-nivel-1.jpg" alt="Certificado de Precision Nutrition Nivel 1" loading="lazy" width="1200" height="927"></a><figcaption><b>Precision Nutrition Nivel 1</b>Certificación en coaching de nutrición</figcaption></figure>
+    <figure class="cert"><a href="/assets/certificaciones/opex-programming-principles.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/opex-programming-principles.jpg" alt="Certificado de OPEX Programming: Principles" loading="lazy" width="1200" height="927"></a><figcaption><b>OPEX Programming Principles</b>OPEX Fitness</figcaption></figure>
+    <figure class="cert"><a href="/assets/certificaciones/opex-programming-movement.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/opex-programming-movement.jpg" alt="Certificado de OPEX Programming: Movement" loading="lazy" width="1200" height="927"></a><figcaption><b>OPEX Programming Movement</b>OPEX Fitness</figcaption></figure>
+    <figure class="cert"><a href="/assets/certificaciones/birdbox-coach-development.jpg" target="_blank" rel="noopener"><img src="/assets/certificaciones/birdbox-coach-development.jpg" alt="Certificado del BirdBox Coach Development Course" loading="lazy" width="1200" height="927"></a><figcaption><b>BirdBox Coach Development Course</b>Curso con créditos de CrossFit</figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="control solo-flechas" data-certs="certificados">
       <div class="flechas">
         <button type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <ul class="etiquetas">
-      <li>Licenciatura en Ciencias del Deporte (en curso)</li>
-      <li>Asesoría con Alex Viada · Complete Human Performance</li>
-      <li>Entrenador personal certificado por Menno Henselmans</li>
-      <li>Certified Online Trainer (OTA)</li>
-      <li>Athletes Camp de CrossFit Invictus</li>
-      <li>Seminario de halterofilia con Dmitry Klokov</li>
-      <li>Ingeniería Mecánica Eléctrica</li>
-    </ul>
+    <div class="formacion-texto">
+      <ul class="etiquetas"><li>Licenciatura en Ciencias del Deporte (en curso)</li><li>Ingeniería Mecánica Eléctrica</li></ul>
+      <ul class="etiquetas"><li>Asesoría con Alex Viada · Complete Human Performance</li><li>Certified Online Trainer (OTA)</li></ul>
+      <ul class="etiquetas"><li>Athletes Camp de CrossFit Invictus</li><li>Seminario de halterofilia con Dmitry Klokov</li></ul>
+    </div>
   </div>
 </section>
 
@@ -194,6 +193,6 @@ fbq('track','PageView');
     <div class="base"><span>© 2026 Memo Silva · Run &amp; Lift</span><a href="/privacidad/">Aviso de privacidad</a></div>
   </div>
 </footer>
-<script src="/assets/sitio.js?v=202612161407" defer></script>
+<script src="/assets/sitio.js?v=202612161434" defer></script>
 </body>
 </html>

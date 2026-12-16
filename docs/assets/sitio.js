@@ -318,28 +318,63 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
   grupos.forEach(g => io.observe(g));
 })();
 
-/* ===== Carriles que avanzan solos (data-auto="ms"), como los certificados =====
-   Se detienen mientras la persona los toca o pasa el mouse, y fuera de la pantalla. */
+/* ===== Carril de certificados: avanza lento y sin fin (data-auto = px por segundo) =====
+   Se detiene con el mouse encima, al tocarlo o con el foco del teclado; las flechas
+   llevan a la siguiente o la anterior. Las copias del final hacen que nunca se acabe. */
 document.querySelectorAll('.carril[data-auto]').forEach(c => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cada = +c.dataset.auto || 3500;
-  let quieto = false, visible = false, espera;
-  const pausar = () => { quieto = true; clearTimeout(espera); };
-  const seguir = (ms) => { clearTimeout(espera); espera = setTimeout(() => { quieto = false; }, ms); };
-  c.addEventListener('pointerenter', pausar);
-  c.addEventListener('pointerleave', () => seguir(1500));
-  c.addEventListener('touchstart', pausar, { passive: true });
-  c.addEventListener('touchend', () => seguir(6000), { passive: true });
-  c.addEventListener('focusin', pausar);
-  c.addEventListener('focusout', () => seguir(1500));
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { threshold: .5 }).observe(c);
-  else visible = true;
-  setInterval(() => {
-    if (quieto || !visible || document.hidden) return;
-    const max = c.scrollWidth - c.clientWidth; if (max <= 0) return;
-    const ancho = c.firstElementChild ? c.firstElementChild.getBoundingClientRect().width + 14 : 300;
-    if (c.scrollLeft >= max - 4) c.scrollTo({ left: 0, behavior: 'smooth' });
-    else c.scrollBy({ left: ancho, behavior: 'smooth' });
-  }, cada);
+  const orig = [...c.children]; if (orig.length < 2) return;
+  orig.forEach(el => {
+    const k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true');
+    k.querySelectorAll('a').forEach(x => x.tabIndex = -1); c.appendChild(k);
+  });
+  const vel = +c.dataset.auto || 30;
+  const mueve = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let setW = 0, paso = 0, pos = 0, ultimo = 0, corriendo = false, visible = false;
+  let encima = false, tocando = false, enfocado = false, suave = false, hasta = 0;
+  const medir = () => { setW = c.children[orig.length].offsetLeft - c.children[0].offsetLeft; paso = c.children[1].offsetLeft - c.children[0].offsetLeft; };
+  medir(); addEventListener('resize', medir);
+  const acomodar = () => { if (setW && c.scrollLeft >= setW) { c.scrollLeft -= setW; } pos = c.scrollLeft; };
+  const libre = () => mueve && visible && !encima && !tocando && !enfocado && !suave && !document.hidden && performance.now() > hasta;
+  const ciclo = t => {
+    if (!visible) { corriendo = false; ultimo = 0; return; }
+    const dt = ultimo ? Math.min(200, t - ultimo) : 0; ultimo = t;
+    if (libre() && setW) {
+      pos += vel * dt / 1000;
+      if (pos >= setW) pos -= setW;
+      c.scrollLeft = pos;
+    }
+    requestAnimationFrame(ciclo);
+  };
+  const arrancar = () => { if (!corriendo) { corriendo = true; ultimo = 0; requestAnimationFrame(ciclo); } };
+  // Si la persona lo mueve con el dedo o el trackpad, seguimos desde donde lo dejó
+  c.addEventListener('scroll', () => { if (Math.abs(c.scrollLeft - pos) > 1.5) pos = c.scrollLeft; }, { passive: true });
+  c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') encima = true; });
+  c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { encima = false; hasta = performance.now() + 400; acomodar(); } });
+  c.addEventListener('touchstart', () => { tocando = true; }, { passive: true });
+  const soltar = () => { tocando = false; hasta = performance.now() + 2500; setTimeout(acomodar, 900); };
+  c.addEventListener('touchend', soltar, { passive: true }); c.addEventListener('touchcancel', soltar, { passive: true });
+  c.addEventListener('focusin', () => { enfocado = true; });
+  c.addEventListener('focusout', () => { enfocado = false; });
+  // Flechas: van al certificado siguiente o anterior; al terminar de moverse, se acomoda en la primera copia
+  const ctrl = document.querySelector('[data-certs="' + c.id + '"]');
+  let objetivo = null, vigila;
+  if (ctrl) ctrl.querySelectorAll('button[data-dir]').forEach(b => b.addEventListener('click', () => {
+    if (!paso) return;
+    const dir = +b.dataset.dir;
+    let x = suave && objetivo !== null ? objetivo : c.scrollLeft, salto = false;
+    if (dir < 0 && x < paso - 1) { c.scrollLeft += setW; x += setW; salto = true; }   // salto invisible a la copia
+    const i = dir > 0 ? Math.floor(x / paso + .02) + 1 : Math.ceil(x / paso - .02) - 1;
+    objetivo = i * paso; suave = true; hasta = performance.now() + 2500;
+    const ir = () => c.scrollTo({ left: objetivo, behavior: 'smooth' });
+    // Chrome ignora un desplazamiento suave pedido en el mismo cuadro que el salto: se pide en el siguiente
+    if (salto) requestAnimationFrame(() => requestAnimationFrame(ir)); else ir();
+    clearInterval(vigila); let ant = -1, quietos = 0, n = 0;
+    vigila = setInterval(() => {
+      const y = c.scrollLeft; quietos = Math.abs(y - ant) < .5 ? quietos + 1 : 0; ant = y;
+      if (Math.abs(y - objetivo) < 2 || (++n >= 25 && quietos >= 5) || n > 50) { clearInterval(vigila); suave = false; objetivo = null; acomodar(); hasta = performance.now() + 2000; }
+    }, 100);
+  }));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) arrancar(); }), { threshold: .2 }).observe(c);
+  else { visible = true; arrancar(); }
 });
 })();
