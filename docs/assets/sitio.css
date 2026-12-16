@@ -107,10 +107,28 @@ section{padding:76px 0;position:relative}
 .cifra{padding:26px 12px;text-align:center}
 .cifra:nth-child(odd){border-right:1px solid var(--line)}
 .cifra:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.cifra b{display:block;font:700 clamp(2.4rem,7vw,3.6rem)/1 var(--sans);letter-spacing:-.04em;color:var(--fg)}
+.cifra b{display:block;font:700 clamp(2.4rem,7vw,3.6rem)/1 var(--sans);letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
+/* Cinco cifras: en celular la primera ocupa el renglón completo y las otras van de 2 en 2 */
+.cifras.cinco .cifra{border-right:0;border-bottom:0}
+.cifras.cinco .cifra:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.cifras.cinco .cifra:nth-child(2),.cifras.cinco .cifra:nth-child(4){border-right:1px solid var(--line)}
+.cifras.cinco .cifra:nth-child(2),.cifras.cinco .cifra:nth-child(3){border-bottom:1px solid var(--line)}
 .cifra span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.35}
-.marcas{margin-top:22px;color:var(--dim);font-size:14px;text-align:center}
-.marcas b{color:var(--text);font-weight:600}
+.marcas{margin-top:40px;text-align:center}
+.marcas p{color:var(--dim);font-size:14px}
+.marcas p b{color:var(--text);font-weight:600}
+/* Logos de marcas en una sola tinta gris azulada con grano (cada logo es una máscara) */
+.logos{--k:.78;list-style:none;margin:26px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px clamp(30px,7vw,72px)}
+.logos li{display:block;height:calc(var(--h) * var(--k));aspect-ratio:var(--r);opacity:.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#b3c2d1,#8399ae);
+  -webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+/* Certificados en carrusel (Quién soy) */
+.carril.certs{grid-auto-columns:min(84vw,440px);margin-top:28px}
+.cert{scroll-snap-align:start;margin:0}
+.cert a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#fff}
+.cert img{display:block;width:100%;height:auto;aspect-ratio:1200/927}
+.cert figcaption{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.35}
+.cert figcaption b{display:block;color:var(--fg);font-weight:600}
 
 /* Beneficios en tres columnas */
 .beneficios{display:grid;gap:26px;text-align:center;padding-top:8px}
@@ -415,6 +433,12 @@ button.cerrar{width:44px;height:44px;border:0;background:transparent;color:#fff;
   .hero .grid{grid-template-columns:1.1fr .9fr;gap:64px}
   .hero .foto{aspect-ratio:4/5}
   .cifras{grid-template-columns:repeat(4,1fr)}
+  .cifras.cinco{grid-template-columns:repeat(5,1fr)}
+  .cifras.cinco .cifra:first-child{grid-column:auto}
+  .cifras.cinco .cifra{border-right:1px solid var(--line)}
+  .cifras.cinco .cifra:last-child{border-right:0}
+  .logos{--k:1}
+  .carril.certs{grid-auto-columns:440px;scroll-padding-inline:0}
   .cifra{border-bottom:0!important;border-right:1px solid var(--line)}
   .cifra:last-child{border-right:0}
   .beneficios{grid-template-columns:repeat(3,1fr)}

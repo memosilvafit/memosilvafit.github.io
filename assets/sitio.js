@@ -283,4 +283,63 @@ document.querySelectorAll('[data-carril]').forEach(ctrl => {
     conDatos(() => { a.currentTime = aArchivo(+m.dataset.t); a.play(); });
   });
 })();
+
+/* ===== Cifras que cuentan al aparecer =====
+   Suben desde 0; las que tienen data-baja (un año, como 2017) bajan desde el año actual.
+   El número final ya está en el HTML para Google y para quien no tenga JavaScript. */
+(function(){
+  const grupos = document.querySelectorAll('.cifras');
+  if (!grupos.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hoy = new Date().getFullYear();
+  const piezas = b => { const m = b.textContent.trim().match(/^(\D*)(\d+)(.*)$/); return m && { pre: m[1], fin: +m[2], post: m[3] }; };
+  const datos = new Map();
+  grupos.forEach(g => g.querySelectorAll('.cifra b').forEach(b => {
+    const p = piezas(b); if (!p) return;
+    p.ini = b.hasAttribute('data-baja') ? Math.max(hoy, p.fin) : 0;
+    if (p.ini === p.fin) return;
+    datos.set(b, p);
+    b.textContent = p.pre + p.ini + p.post;
+  }));
+  const contar = (b, p, retraso) => setTimeout(() => {
+    const dur = b.hasAttribute('data-baja') ? 1500 : 1700, t0 = performance.now();
+    const paso = t => {
+      const x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3);
+      b.textContent = p.pre + Math.round(p.ini + (p.fin - p.ini) * e) + p.post;
+      if (x < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }, retraso);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    let i = 0;
+    e.target.querySelectorAll('.cifra b').forEach(b => { const p = datos.get(b); if (p) contar(b, p, 120 * i++); });
+  }), { threshold: .35 });
+  grupos.forEach(g => io.observe(g));
+})();
+
+/* ===== Carriles que avanzan solos (data-auto="ms"), como los certificados =====
+   Se detienen mientras la persona los toca o pasa el mouse, y fuera de la pantalla. */
+document.querySelectorAll('.carril[data-auto]').forEach(c => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cada = +c.dataset.auto || 3500;
+  let quieto = false, visible = false, espera;
+  const pausar = () => { quieto = true; clearTimeout(espera); };
+  const seguir = (ms) => { clearTimeout(espera); espera = setTimeout(() => { quieto = false; }, ms); };
+  c.addEventListener('pointerenter', pausar);
+  c.addEventListener('pointerleave', () => seguir(1500));
+  c.addEventListener('touchstart', pausar, { passive: true });
+  c.addEventListener('touchend', () => seguir(6000), { passive: true });
+  c.addEventListener('focusin', pausar);
+  c.addEventListener('focusout', () => seguir(1500));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { threshold: .5 }).observe(c);
+  else visible = true;
+  setInterval(() => {
+    if (quieto || !visible || document.hidden) return;
+    const max = c.scrollWidth - c.clientWidth; if (max <= 0) return;
+    const ancho = c.firstElementChild ? c.firstElementChild.getBoundingClientRect().width + 14 : 300;
+    if (c.scrollLeft >= max - 4) c.scrollTo({ left: 0, behavior: 'smooth' });
+    else c.scrollBy({ left: ancho, behavior: 'smooth' });
+  }, cada);
+});
 })();
