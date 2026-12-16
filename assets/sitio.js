@@ -377,4 +377,87 @@ document.querySelectorAll('.carril[data-auto]').forEach(c => {
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) arrancar(); }), { threshold: .2 }).observe(c);
   else { visible = true; arrancar(); }
 });
+/* ===== Workouts de viaje: elegir la versión, abrir el día y ver el video de cada ejercicio ===== */
+const selector = document.querySelector('[data-viaje]');
+if (selector) {
+  const tabs = [...selector.querySelectorAll('[role="tab"]')];
+  const versiones = [...document.querySelectorAll('.version')];
+  const CLAVE = 'viaje:' + location.pathname;
+  const HOY = { 2: 'martes', 4: 'jueves', 5: 'viernes' }[new Date().getDay()];
+  const activa = () => versiones.find(p => p.classList.contains('activa'));
+  const cerrarVideo = li => { li.classList.remove('reproduciendo'); const c = li.querySelector('.ej-video'); c.hidden = true; c.textContent = ''; delete c.dataset.yt; };
+  const cerrarTodos = () => document.querySelectorAll('.ej.reproduciendo').forEach(cerrarVideo);
+
+  function elegir(v, enfocar){
+    const antes = activa(), abiertos = antes ? [...antes.querySelectorAll('.dia[open]')].map(d => d.dataset.dia) : [];
+    tabs.forEach(t => { const si = t.dataset.v === v; t.setAttribute('aria-selected', si); t.tabIndex = si ? 0 : -1; if (si && enfocar) t.focus(); });
+    versiones.forEach(p => p.classList.toggle('activa', p.dataset.v === v));
+    cerrarTodos();
+    // El mismo día abierto en la versión nueva
+    if (antes && antes.dataset.v !== v) activa().querySelectorAll('.dia').forEach(d => { d.open = abiertos.includes(d.dataset.dia); });
+    try { localStorage.setItem(CLAVE, v); } catch(e){}
+    history.replaceState(null, '', '#' + v);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t.dataset.v));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); elegir(tabs[(i + d + tabs.length) % tabs.length].dataset.v, true); }
+    });
+  });
+
+  // Hoy toca: se marca y se abre ese día
+  if (HOY) document.querySelectorAll('.dia[data-dia="' + HOY + '"]').forEach(d => {
+    d.open = true;
+    const hoy = document.createElement('span'); hoy.className = 'hoy'; hoy.textContent = 'Hoy';
+    d.querySelector('.dia-n').appendChild(hoy);
+  });
+  document.querySelectorAll('.dia').forEach(d => d.addEventListener('toggle', () => { if (!d.open) d.querySelectorAll('.ej.reproduciendo').forEach(cerrarVideo); }));
+
+  // Versión inicial: la de la liga (#mancuernas), la última que usó o la primera
+  const pedida = location.hash.slice(1);
+  let guardada = null; try { guardada = localStorage.getItem(CLAVE); } catch(e){}
+  const valida = v => tabs.some(t => t.dataset.v === v);
+  if (valida(pedida)) { elegir(pedida); document.getElementById('workouts').scrollIntoView(); }
+  else if (valida(guardada)) { tabs.forEach(t => { const si = t.dataset.v === guardada; t.setAttribute('aria-selected', si); t.tabIndex = si ? 0 : -1; }); versiones.forEach(p => p.classList.toggle('activa', p.dataset.v === guardada)); }
+  else tabs.forEach((t, i) => { t.tabIndex = i ? -1 : 0; });
+  addEventListener('hashchange', () => { const v = location.hash.slice(1); if (valida(v)) elegir(v); });
+
+  // Abrir un día desde "Tu semana"
+  document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const d = activa().querySelector('.dia[data-dia="' + a.dataset.abrir + '"]');
+    d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  // Video dentro de la caja del ejercicio
+  function verVideo(a){
+    const li = a.closest('.ej'), caja = li.querySelector('.ej-video');
+    const mismo = li.classList.contains('reproduciendo') && caja.dataset.yt === a.dataset.yt;
+    cerrarTodos();
+    if (mismo) return;
+    const barra = document.createElement('div'); barra.className = 'barra';
+    const txt = document.createElement('span'); txt.textContent = a.dataset.vn ? 'Video: ' + a.dataset.vn : 'Video';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = 'Cerrar ✕';
+    x.addEventListener('click', () => cerrarVideo(li));
+    barra.append(txt, x);
+    const pantalla = document.createElement('div'); pantalla.className = 'pantalla' + (a.dataset.vertical ? ' vertical' : '');
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&playsinline=1' + (a.dataset.t ? '&start=' + a.dataset.t : '');
+    f.title = a.dataset.vn || li.querySelector('h4').textContent;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    pantalla.appendChild(f);
+    caja.append(barra, pantalla); caja.dataset.yt = a.dataset.yt; caja.hidden = false;
+    li.classList.add('reproduciendo');
+    const r = caja.getBoundingClientRect();
+    if (r.bottom > innerHeight) caja.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.ej-play, .ej-alt');
+    if (a) { e.preventDefault(); verVideo(a); return; }
+    const h = e.target.closest('.ej h4');
+    if (h) verVideo(h.closest('.ej').querySelector('.ej-play'));
+  });
+}
 })();

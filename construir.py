@@ -299,9 +299,13 @@ def main():
                       'description': desc_pod, 'url': DOMINIO + ruta, 'webFeed': FEED_PODCAST, 'image': img_pod, 'author': PERSONA}
         if datos.get('jsonld') == 'sitio':
             jsonld = {'@context': 'https://schema.org', '@graph': [PERSONA, {'@type': 'WebSite', 'name': 'Memo Silva', 'url': DOMINIO + '/', 'inLanguage': 'es-MX', 'publisher': {'@id': DOMINIO + '/#memo'}}]}
-        escribir(ruta, pagina(cuerpo, datos.get('titulo', ''), datos.get('descripcion', ''), ruta,
-                              activo=datos.get('menu', ''), imagen=datos.get('imagen', ''), jsonld=jsonld, og_titulo=datos.get('og_titulo')))
-        if ruta.endswith('/'): mapa.append((ruta, datos.get('prioridad', '0.7')))
+        salida = pagina(cuerpo, datos.get('titulo', ''), datos.get('descripcion', ''), ruta,
+                        activo=datos.get('menu', ''), imagen=datos.get('imagen', ''), jsonld=jsonld, og_titulo=datos.get('og_titulo'))
+        # "indexar: no" en el encabezado: página para un atleta, fuera de Google y del mapa del sitio
+        privada = datos.get('indexar') == 'no'
+        if privada and EN_DOMINIO: salida = salida.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
+        escribir(ruta, salida)
+        if ruta.endswith('/') and not privada: mapa.append((ruta, datos.get('prioridad', '0.7')))
 
     # [texto](#ep-81) en posts y episodios lleva a la página de ese episodio si ya existe; si no, a Spotify
     def liga_ep(m):
