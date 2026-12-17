@@ -598,3 +598,12 @@ button.cerrar{width:44px;height:44px;border:0;background:transparent;color:#fff;
   .reglas .caja:first-child{grid-row:span 2}
 }
 @media (max-width:420px){ .selector span{display:none} .selector button{padding:14px 4px} .selector b{font-size:13px} }
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);margin:16px 4px 4px;max-width:420px}
+.modo button{appearance:none;border:0;border-radius:12px;background:transparent;color:var(--muted);padding:10px 8px;cursor:pointer;font:700 13px/1.1 var(--sans);text-transform:uppercase;display:grid;gap:4px}
+.modo button span{font:500 11px/1.2 var(--mono);color:var(--dim)}
+.modo button[aria-pressed="true"]{background:rgba(31,148,234,.14);color:var(--fg);box-shadow:inset 0 0 0 1px var(--acento-borde)}
+.modo button[aria-pressed="true"] span{color:var(--azul-claro)}
+.formato{border:1px solid var(--acento-borde);background:rgba(31,148,234,.08);border-radius:14px;padding:14px 16px;margin:14px 0 12px}
+.formato b{font:700 1.1rem/1.2 var(--sans);text-transform:uppercase;color:var(--fg);letter-spacing:-.01em}
+.formato p{color:var(--text);font-size:14.5px;margin-top:6px}
+.otros{display:grid;gap:12px}

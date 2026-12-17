@@ -430,6 +430,14 @@ if (selector) {
     d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 
+  // Versión completa o corta de un día
+  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => {
+    const d = b.closest('.dia');
+    d.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    d.querySelectorAll('.modo-panel').forEach(p => { p.hidden = p.dataset.modo !== b.dataset.modo; });
+    d.querySelectorAll('.ej.reproduciendo').forEach(cerrarVideo);
+  }));
+
   // Video dentro de la caja del ejercicio
   function verVideo(a){
     const li = a.closest('.ej'), caja = li.querySelector('.ej-video');
