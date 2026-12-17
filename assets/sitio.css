@@ -117,6 +117,8 @@ section{padding:76px 0;position:relative}
 .marcas{margin-top:40px;text-align:center}
 .marcas p{color:var(--dim);font-size:14px}
 .marcas p b{color:var(--text);font-weight:600}
+.marcas .marcas-titulo{color:var(--text);font-weight:600;font-size:15px}
+.marcas .marcas-pie{margin-top:30px}
 /* Logos de marcas en una sola tinta gris azulada con grano (cada logo es una máscara) */
 .logos{--k:.78;list-style:none;margin:26px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px clamp(30px,7vw,72px)}
 .logos li{display:block;height:calc(var(--h) * var(--k));aspect-ratio:var(--r);opacity:.85;
